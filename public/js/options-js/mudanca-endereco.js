@@ -7,11 +7,13 @@ function copiarColetaDados(botao) {
     if (!via)                        { mostrarAlerta('Selecione uma VIA de contato!'); return; }
     if (!nome)                       { mostrarAlerta('Preencha o campo NOME!'); return; }
     if (!contato || contato.length < 10) { mostrarAlerta('Preencha o campo CONTATO!'); return; }
+    const protocoloOpa = protocoloOpaColeta();
+    if (protocoloOpa === null) return;
     if (!area)                       { mostrarAlerta('Selecione uma área (Rural ou Urbana)!'); return; }
 
     const texto = `Cliente entrou em contato via ${via}
 Nome: ${nome}
-Contato: ${contato}
+Contato: ${contato}${linhaProtocoloOpa(protocoloOpa)}
 Motivo: Mudança de Endereço - ${area}`;
 
     try { salvarHistorico(texto, 'Coleta - Mudança de Endereço'); } catch(e) {}
@@ -125,6 +127,7 @@ function limparColeta() {
     document.querySelectorAll('input[name="via"], input[name="area"]').forEach(el => el.checked = false);
     document.querySelector('input[name="nome"]').value = '';
     document.querySelector('input[name="contato"]').value = '';
+    limparProtocoloOpa();
     ['card-urbana', 'card-rural'].forEach(id => document.getElementById(id).style.display = 'none');
 }
 

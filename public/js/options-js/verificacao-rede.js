@@ -116,6 +116,8 @@ function copiarColetaDados(botao) {
     if (!via)     { mostrarAlerta('Selecione uma VIA de contato!'); return; }
     if (!nome)    { mostrarAlerta('Preencha o campo NOME!'); return; }
     if (!contato || contato.replace(/\D/g, '').length < 10) { mostrarAlerta('Preencha o campo CONTATO!'); return; }
+    const protocoloOpa = protocoloOpaColeta();
+    if (protocoloOpa === null) return;
 
     const servico = document.querySelector('input[name="tipo-servico"]:checked')?.value || '';
 
@@ -124,7 +126,7 @@ function copiarColetaDados(botao) {
     else if (servico === 'config') { nomeServico = 'Configuração de Roteador'; }
     if (!servico) { mostrarAlerta('Selecione o tipo de serviço!'); return; }
 
-    const texto = `Cliente entrou em contato via ${via}\nNome: ${nome}\nContato: ${contato}\nMotivo: ${nomeServico}`;
+    const texto = `Cliente entrou em contato via ${via}\nNome: ${nome}\nContato: ${contato}${linhaProtocoloOpa(protocoloOpa)}\nMotivo: ${nomeServico}`;
 
     navigator.clipboard.writeText(texto)
         .then(() => feedbackBtn(botao, '📋 Copiar Coleta'))
@@ -137,6 +139,7 @@ function limparColeta() {
     document.querySelectorAll('input[name="via"]').forEach(el => el.checked = false);
     document.querySelector('input[name="nome"]').value = '';
     document.querySelector('input[name="contato"]').value = '';
+    limparProtocoloOpa();
     document.querySelectorAll('input[name="tipo-servico"]').forEach(el => el.checked = false);
     ['card-verificacao-rede', 'card-config'].forEach(id => {
         const el = document.getElementById(id);

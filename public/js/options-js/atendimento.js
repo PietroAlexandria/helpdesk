@@ -7,6 +7,9 @@ function irPara(rota) {
     if (!nome)                             { mostrarAlerta('Preencha o campo NOME!'); return; }
     if (!telefone || telefone.length < 14) { mostrarAlerta('Preencha o campo CONTATO!'); return; }
 
-    sessionStorage.setItem('coleta', JSON.stringify({ via, nome, telefone }));
+    const protocoloOpa = protocoloOpaColeta();
+    if (protocoloOpa === null) return;
+
+    sessionStorage.setItem('coleta', JSON.stringify({ via, nome, telefone, protocoloOpa }));
     window.location.href = rota;
 }
