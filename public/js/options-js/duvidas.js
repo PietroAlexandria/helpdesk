@@ -7,6 +7,8 @@ function copiarDuvida(tipo, botao) {
     if (!via)     { mostrarAlerta('Selecione uma VIA de contato!'); return; }
     if (!nome)    { mostrarAlerta('Preencha o campo NOME!'); return; }
     if (!contato || contato.length < 14) { mostrarAlerta('Preencha o campo CONTATO!'); return; }
+    const protocoloOpa = protocoloOpaColeta();
+    if (protocoloOpa === null) return;
     if (!type)    { mostrarAlerta('Selecione o tipo de dúvida!'); return; }
 
     const desc    = document.querySelector(`textarea[name="desc-${tipo}"]`)?.value || '';
@@ -14,7 +16,7 @@ function copiarDuvida(tipo, botao) {
 
     const tipoLabel = { suporte: 'Dúvidas - Suporte', financeiro: 'Dúvidas Financeiras', comercial: 'Dúvidas Comercial', previsao: 'Dúvidas - Previsão' }[tipo];
 
-    const texto = `Cliente entrou em contato via ${via} \nNome: ${nome} \nContato: ${contato} \nMotivo: ${tipoLabel} \n\nDescrição: ${desc}`;
+    const texto = `Cliente entrou em contato via ${via} \nNome: ${nome} \nContato: ${contato}${linhaProtocoloOpa(protocoloOpa)} \nMotivo: ${tipoLabel} \n\nDescrição: ${desc}`;
 
     const tituloHistorico = { suporte: 'Suporte', financeiro: 'Financeiro', comercial: 'Comercial', previsao: 'Previsão' }[tipo];
 
@@ -60,6 +62,7 @@ function limparCard(tipo) {
     document.querySelectorAll('input[name="via"], input[name="type"]').forEach(el => el.checked = false);
     document.querySelector('input[name="nome"]').value = '';
     document.querySelector('input[name="contato"]').value = '';
+    limparProtocoloOpa();
     ['card-suporte', 'card-financeiro', 'card-comercial', 'card-previsao', 'card-contato'].forEach(id => document.getElementById(id).style.display = 'none');
     document.querySelector(`textarea[name="desc-${tipo}"]`).value = '';
     document.querySelectorAll(`input[name="soluc-${tipo}"]`).forEach(el => el.checked = false);

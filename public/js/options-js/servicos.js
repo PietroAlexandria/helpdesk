@@ -25,10 +25,12 @@ function copiarColetaDados(botao) {
     if (!via)     { mostrarAlerta('Selecione uma VIA de contato!'); return; }
     if (!nome)    { mostrarAlerta('Preencha o campo NOME!'); return; }
     if (!contato || contato.replace(/\D/g, '').length < 10) { mostrarAlerta('Preencha o campo CONTATO!'); return; }
+    const protocoloOpa = protocoloOpaColeta();
+    if (protocoloOpa === null) return;
     if (!servico) { mostrarAlerta('Selecione o tipo de serviço!'); return; }
 
     const nomes = { comodo: 'Mudança de Cômodo', passagem: 'Passagem de Cabo', verificacao: 'Verificação de Rede Interna', config: 'Configuração de Roteador' };
-    const texto = `Cliente entrou em contato via ${via}\nNome: ${nome}\nContato: ${contato}\nMotivo: ${nomes[servico]}`;
+    const texto = `Cliente entrou em contato via ${via}\nNome: ${nome}\nContato: ${contato}${linhaProtocoloOpa(protocoloOpa)}\nMotivo: ${nomes[servico]}`;
 
     navigator.clipboard.writeText(texto)
         .then(() => feedbackBtn(botao, '📋 Copiar Coleta'))
@@ -40,6 +42,7 @@ function limparColeta() {
     document.querySelectorAll('input[name="via"], input[name="tipoServico"]').forEach(el => el.checked = false);
     document.querySelector('input[name="nome"]').value = '';
     document.querySelector('input[name="contato"]').value = '';
+    limparProtocoloOpa();
     ['card-mudanca-comodo', 'card-passagem-cabo', 'card-verificacao-rede', 'card-config'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.style.display = 'none';

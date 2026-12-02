@@ -7,11 +7,13 @@ function copiarColetaDados(botao) {
     if (!via)     { mostrarAlerta('Selecione uma VIA de contato!'); return; }
     if (!nome)    { mostrarAlerta('Preencha o campo NOME!'); return; }
     if (!contato || contato.length < 14) { mostrarAlerta('Preencha o campo CONTATO!'); return; }
+    const protocoloOpa = protocoloOpaColeta();
+    if (protocoloOpa === null) return;
     if (!type)    { mostrarAlerta('Selecione um tipo de conexão (Fibra ou Rádio)!'); return; }
 
     const texto = `Cliente entrou em contato via ${via}
 Nome: ${nome}
-Contato: ${contato}
+Contato: ${contato}${linhaProtocoloOpa(protocoloOpa)}
 Motivo: Sem Conexão - ${type}`;
 
     navigator.clipboard.writeText(texto)
@@ -395,6 +397,7 @@ function limparColeta() {
     document.querySelectorAll('input[name="via"], input[name="type"]').forEach(el => el.checked = false);
     document.querySelector('input[name="nome"]').value = '';
     document.querySelector('input[name="contato"]').value = '';
+    limparProtocoloOpa();
     ['card-fibra', 'card-radio'].forEach(id => document.getElementById(id).style.display = 'none');
 }
 

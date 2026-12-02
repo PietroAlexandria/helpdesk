@@ -6,6 +6,8 @@ function copiarColetaDados(botao) {
     if (!via)     { mostrarAlerta('Selecione uma VIA de contato!'); return; }
     if (!nome)    { mostrarAlerta('Preencha o campo NOME!'); return; }
     if (!contato || contato.replace(/\D/g, '').length < 10) { mostrarAlerta('Preencha o campo CONTATO!'); return; }
+    const protocoloOpa = protocoloOpaColeta();
+    if (protocoloOpa === null) return;
 
     //REINCIDENCIA
     const reincidenciaSelec = document.querySelector('input[name="reincidencia"]:checked')?.value || '';
@@ -16,7 +18,7 @@ function copiarColetaDados(botao) {
 
     const texto = `Cliente entrou em contato via ${via} 
 Nome: ${nome} 
-Contato: ${contato} 
+Contato: ${contato}${linhaProtocoloOpa(protocoloOpa)} 
 Motivo: ${reincidencia}`;
 
     navigator.clipboard.writeText(texto)
@@ -239,6 +241,7 @@ function limparColeta() {
     document.querySelectorAll('input[name="via"], input[name="type"]').forEach(el => el.checked = false);
     document.querySelector('input[name="nome"]').value = '';
     document.querySelector('input[name="contato"]').value = '';
+    limparProtocoloOpa();
     document.querySelectorAll('input[name="reincidencia"]').forEach(el => el.checked = false);
     ['card-fibra', 'card-radio'].forEach(id => document.getElementById(id).style.display = 'none');
 }

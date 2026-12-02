@@ -7,13 +7,15 @@ function copiarColetaDados(botao) {
     if (!via)     { mostrarAlerta('Selecione uma VIA de contato!'); return; }
     if (!nome)    { mostrarAlerta('Preencha o campo NOME!'); return; }
     if (!contato || contato.length < 14) { mostrarAlerta('Preencha o campo CONTATO!'); return; }
+    const protocoloOpa = protocoloOpaColeta();
+    if (protocoloOpa === null) return;
     if (!type)    { mostrarAlerta('Selecione o tipo de atendimento!'); return; }
 
     const tipoLabel = type === 'Comprovante' ? 'Comprovante de Pagamento' : '2ª Via de Boleto';
 
     const texto = `Cliente entrou em contato via ${via}
 Nome: ${nome}
-Contato: ${contato}
+Contato: ${contato}${linhaProtocoloOpa(protocoloOpa)}
 Motivo: ${tipoLabel}`;
 
     navigator.clipboard.writeText(texto)
@@ -74,6 +76,7 @@ function limparColeta() {
     document.querySelectorAll('input[name="via"], input[name="type"]').forEach(el => el.checked = false);
     document.querySelector('input[name="nome"]').value = '';
     document.querySelector('input[name="contato"]').value = '';
+    limparProtocoloOpa();
     ['card-comprovante', 'card-2via'].forEach(id => document.getElementById(id).style.display = 'none');
 }
 

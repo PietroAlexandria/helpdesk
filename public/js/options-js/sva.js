@@ -18,6 +18,8 @@ function copiarColetaDados(botao) {
     if (!via)     { mostrarAlerta('Selecione uma VIA de contato!'); return; }
     if (!nome)    { mostrarAlerta('Preencha o campo NOME!'); return; }
     if (!contato || contato.replace(/\D/g, '').length < 10) { mostrarAlerta('Preencha o campo CONTATO!'); return; }
+    const protocoloOpa = protocoloOpaColeta();
+    if (protocoloOpa === null) return;
 
     const sva = document.querySelector('input[name="sva"]:checked')?.value || '';
     if (!sva) { mostrarAlerta('Selecione o tipo de SVA!'); return; }
@@ -28,7 +30,7 @@ function copiarColetaDados(botao) {
         premiere: 'Premiere', outroSva: 'Outro SVA'
     }[sva];
 
-    const texto = `Cliente entrou em contato via ${via}\nNome: ${nome}\nContato: ${contato}\nMotivo: Suporte de SVA — ${nomeSva}`;
+    const texto = `Cliente entrou em contato via ${via}\nNome: ${nome}\nContato: ${contato}${linhaProtocoloOpa(protocoloOpa)}\nMotivo: Suporte de SVA — ${nomeSva}`;
 
     navigator.clipboard.writeText(texto)
         .then(() => feedbackBtn(botao, '📋 Copiar Coleta'))
@@ -78,6 +80,7 @@ function limparColeta() {
     document.querySelectorAll('input[name="via"], input[name="type"]').forEach(el => el.checked = false);
     document.querySelector('input[name="nome"]').value = '';
     document.querySelector('input[name="contato"]').value = '';
+    limparProtocoloOpa();
     ['card-acessos', 'card-globoPlay', 'card-setupBox', 'card-cednetPlay', 'card-premiere', 'card-outroSva'].forEach(id => document.getElementById(id).style.display = 'none');
     document.querySelectorAll('input[name="sva"], input[name="radio"]').forEach(el => el.checked = false);
 }
