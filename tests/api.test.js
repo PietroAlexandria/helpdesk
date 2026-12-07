@@ -75,6 +75,12 @@ describe('infraestrutura', () => {
     assert.equal(r.headers['x-powered-by'], undefined);
   });
 
+  test('/telefonia-movel serve a tela de telefonia móvel', async () => {
+    const r = await request(app).get('/telefonia-movel');
+    assert.equal(r.status, 200);
+    assert.match(r.text, /Telefonia Móvel/);
+  });
+
   test('rota inexistente retorna 404', async () => {
     assert.equal((await request(app).get('/naoexiste')).status, 404);
   });

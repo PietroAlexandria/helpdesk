@@ -94,6 +94,9 @@ app.get('/pagamento', (_, res) => res.sendFile(path.join(__dirname, 'views', 'op
 // Rota - Dúvidas
 app.get('/duvidas', (_, res) => res.sendFile(path.join(__dirname, 'views', 'options-html', 'duvidas.html')));
 
+// Rota - Telefonia Móvel (MVNO / TIP)
+app.get('/telefonia-movel', (_, res) => res.sendFile(path.join(__dirname, 'views', 'options-html', 'telefonia-movel.html')));
+
 // Rota - Status dos Serviços (DownDetector)
 app.get('/status', (_, res) => res.sendFile(path.join(__dirname, 'views', 'status.html')));
 
