@@ -175,7 +175,7 @@ const TEMPLATES_CATALOGO = [
     },
     {
         id: 'pedir-nome-cidade',
-        screens: ['/', '/atendimento', '/sem-conexao', '/conexao-lenta'],
+        screens: ['/', '/atendimento', '/sem-conexao', '/conexao-lenta', '/telefonia-movel'],
         categoria: '👋 Apresentação e Triagem',
         titulo: '🪪 Solicitar Nome + Cidade',
         texto: `Poderia informar o nome completo do cadastro e a cidade fazendo um favor?`
@@ -189,21 +189,21 @@ const TEMPLATES_CATALOGO = [
     },
     {
         id: 'alerta-inatividade',
-        screens: ['/', '/atendimento', '/sem-conexao', '/conexao-lenta', '/duvidas'],
+        screens: ['/', '/atendimento', '/sem-conexao', '/conexao-lenta', '/duvidas', '/telefonia-movel'],
         categoria: '✅ Finalização e Interação',
         titulo: '⏳ Alerta de Inatividade',
         texto: `Olá, gostaria de prosseguir com o atendimento?`
     },
     {
         id: 'ajudar-algo-mais',
-        screens: ['/', '/atendimento', '/sem-conexao', '/conexao-lenta', '/mudanca-endereco', '/servicos', '/sva', '/pagamento', '/duvidas'],
+        screens: ['/', '/atendimento', '/sem-conexao', '/conexao-lenta', '/mudanca-endereco', '/servicos', '/sva', '/pagamento', '/duvidas', '/telefonia-movel'],
         categoria: '✅ Finalização e Interação',
         titulo: '❓ Posso ajudar em algo mais?',
         texto: `Posso ajudar em algo mais?`
     },
     {
         id: 'finalizacao-opa-24h',
-        screens: ['/', '/atendimento', '/sem-conexao', '/conexao-lenta', '/mudanca-endereco', '/servicos', '/sva', '/pagamento', '/duvidas'],
+        screens: ['/', '/atendimento', '/sem-conexao', '/conexao-lenta', '/mudanca-endereco', '/servicos', '/sva', '/pagamento', '/duvidas', '/telefonia-movel'],
         categoria: '✅ Finalização e Interação',
         titulo: '🏁 Finalização Opa! Suite (24/7)',
         texto: `Caso precise de algo ou tenha dúvidas, pode retornar contato conosco! Nossa equipe está disponível 24h os 7 dias da semana (Incluindo feriados).`

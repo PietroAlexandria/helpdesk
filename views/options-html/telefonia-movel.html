@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telefonia Móvel - CedNet Helpdesk</title>
+    <link rel="icon" href="/images/LogoCedNet.ico">
+    <link rel="stylesheet" href="/css/telefonia-movel.css">
+    <link rel="stylesheet" href="/css/sharedCss/darkMode.css">
+    <link rel="stylesheet" href="/css/sharedCss/historicoCard.css">
+    <link rel="stylesheet" href="/css/sharedCss/btnCopyAx.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <button id="btn-dark-mode" class="btn-dark-mode" onclick="toggleDarkMode()" title="Alternar tema">🌙</button>
+    <div class="layout-with-history">
+        <div class="container">
+            <div class="page-header">
+                <a href="/" class="btn-back">← Voltar</a>
+                <h1 class="page-title">📱 Telefonia Móvel</h1>
+            </div>
+
+            <!-- Acesso rápido ------------------------------------------------------------------------------------------------>
+            <div class="card">
+                <div class="card-title-row">
+                    <p class="card-title">Acesso Rápido</p>
+                    <span class="badge-sla" title="Prazo de atendimento da TIP após a abertura do ticket">⏱ SLA TIP: 6 horas</span>
+                </div>
+                <div class="links-grid">
+                    <a class="btn-link" href="https://central-de-apoio-mvno-vers-o-final.vercel.app/" target="_blank" rel="noopener noreferrer">✅ Checklist TIP</a>
+                    <a class="btn-link" href="https://mvno.tipbrasil.com.br/login" target="_blank" rel="noopener noreferrer">🔎 Portal MVNO (TIP)</a>
+                    <a class="btn-link" href="https://tip.movidesk.com/" target="_blank" rel="noopener noreferrer">🎫 Abrir Ticket (Movidesk)</a>
+                    <a class="btn-link" href="https://drive.google.com/drive/folders/1tdnc3QbIgImN6MtZq0z49WKBVUQ9CoYF?usp=sharing" target="_blank" rel="noopener noreferrer">📁 Pasta (Drive)</a>
+                    <a class="btn-link btn-link-vivo" href="https://vivo.com.br/para-voce/por-que-vivo/qualidade/cobertura" target="_blank" rel="noopener noreferrer">📶 Cobertura Vivo</a>
+                    <a class="btn-link btn-link-tim" href="https://www.tim.com.br/para-voce/cobertura-e-roaming/mapa-de-cobertura" target="_blank" rel="noopener noreferrer">📶 Cobertura TIM</a>
+                </div>
+            </div>
+
+            <!-- Coleta de Dados ---------------------------------------------------------------------------------------------->
+            <div class="card">
+                <p class="card-title">Coleta de Dados</p>
+
+                <div class="field">
+                    <label class="field-subtitle">Via de Contato</label>
+                    <div class="radio-group">
+                        <label class="radio-btn"><input type="radio" name="via" value="Central"><span>Central</span></label>
+                        <label class="radio-btn"><input type="radio" name="via" value="OPA"><span>OPA! Suite</span></label>
+                        <label class="radio-btn"><input type="radio" name="via" value="ChatWoot"><span>ChatWoot</span></label>
+                    </div>
+                </div>
+
+                <hr class="sep">
+
+                <div class="field">
+                    <label for="nome">Nome do Solicitante</label>
+                    <input type="text" name="nome" id="nome" placeholder="Ex: Pietro de Alexandria Picoli">
+                </div>
+
+                <div class="field">
+                    <label for="contato">Contato</label>
+                    <input type="text" name="contato" id="contato" placeholder="Ex: (XX) XXXXX-XXXX" maxlength="15" oninput="mascaraContato(this)">
+                </div>
+
+                <div class="field" id="campo-protocolo-opa" style="display:none">
+                    <label>Protocolo OPA</label>
+                    <input type="text" name="protocolo-opa" autocomplete="off" placeholder="Ex: 123456">
+                </div>
+
+                <div class="field">
+                    <button class="btn-copy" onclick="copiarColetaMovel(this)">📋 Copiar Coleta</button>
+                </div>
+            </div>
+
+            <!-- 1. Identificação da falha ------------------------------------------------------------------------------------>
+            <div class="card">
+                <p class="card-title">1. Identificação da Falha</p>
+
+                <div class="field">
+                    <label for="linha">Linha afetada</label>
+                    <input type="text" id="linha" placeholder="Ex: (XX) XXXXX-XXXX" maxlength="15" oninput="mascaraContato(this)">
+                </div>
+
+                <div class="field">
+                    <label class="field-subtitle">Operadora do chip</label>
+                    <div class="radio-group">
+                        <label class="radio-btn"><input type="radio" name="operadora" value="TIM" onchange="atualizarTela()"><span>TIM</span></label>
+                        <label class="radio-btn"><input type="radio" name="operadora" value="Vivo" onchange="atualizarTela()"><span>Vivo</span></label>
+                        <label class="radio-btn"><input type="radio" name="operadora" value="Não identificada" onchange="atualizarTela()"><span>Não sei</span></label>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="field-subtitle">Sistema do aparelho</label>
+                    <div class="radio-group">
+                        <label class="radio-btn"><input type="radio" name="so" value="Android" onchange="atualizarTela()"><span>Android</span></label>
+                        <label class="radio-btn"><input type="radio" name="so" value="iOS" onchange="atualizarTela()"><span>iPhone (iOS)</span></label>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="modelo">Modelo do aparelho</label>
+                    <input type="text" id="modelo" placeholder="Ex: Samsung Galaxy A15 / iPhone 13">
+                </div>
+
+                <div class="field">
+                    <label for="localidade">Localidade / endereço aproximado</label>
+                    <input type="text" id="localidade" placeholder="Ex: Ipaussu - Centro, Rua XV de Novembro">
+                </div>
+
+                <div class="field">
+                    <label for="inicio">Início da falha</label>
+                    <input type="text" id="inicio" placeholder="Ex: 05/12 por volta das 14h">
+                </div>
+
+                <hr class="sep">
+
+                <div class="field">
+                    <label class="field-subtitle">Serviço afetado (marque todos que se aplicam)</label>
+                    <div class="radio-group">
+                        <label class="check-btn"><input type="checkbox" name="falha" value="semSinal" onchange="atualizarTela()"><span>Sem sinal</span></label>
+                        <label class="check-btn"><input type="checkbox" name="falha" value="naoRealiza" onchange="atualizarTela()"><span>Não realiza chamadas</span></label>
+                        <label class="check-btn"><input type="checkbox" name="falha" value="naoRecebe" onchange="atualizarTela()"><span>Não recebe chamadas</span></label>
+                        <label class="check-btn"><input type="checkbox" name="falha" value="semInternet" onchange="atualizarTela()"><span>Sem internet móvel</span></label>
+                        <label class="check-btn"><input type="checkbox" name="falha" value="parcial" onchange="atualizarTela()"><span>Falha parcial</span></label>
+                        <label class="check-btn"><input type="checkbox" name="falha" value="multiplas" onchange="atualizarTela()"><span>Múltiplas linhas</span></label>
+                    </div>
+                </div>
+
+                <div id="bloco-multiplas" style="display:none">
+                    <div class="aviso aviso-alerta">🚨 Várias linhas com o mesmo problema podem indicar <strong>ocorrência coletiva</strong>. Sinalize isso no ticket.</div>
+                    <div class="field">
+                        <label for="qtdLinhas">Quantidade de linhas afetadas</label>
+                        <input type="text" id="qtdLinhas" inputmode="numeric" placeholder="Ex: 3">
+                    </div>
+                    <div class="field">
+                        <label for="regiaoLinhas">Região das linhas afetadas</label>
+                        <input type="text" id="regiaoLinhas" placeholder="Ex: mesma rua / bairro Centro">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Testes ---------------------------------------------------------------------------------------------------->
+            <div class="card">
+                <p class="card-title">2. Testes (nesta ordem)</p>
+                <p class="card-hint">Peça para o cliente testar o serviço após cada etapa. Se normalizar, vá direto para o <strong>Resultado</strong>.</p>
+
+                <!-- Cobertura -->
+                <div class="passo">
+                    <div class="passo-header">
+                        <span class="passo-num">1</span>
+                        <span class="passo-titulo">Cobertura na região</span>
+                        <a class="btn-mini" id="link-cobertura" href="https://www.tim.com.br/para-voce/cobertura-e-roaming/mapa-de-cobertura" target="_blank" rel="noopener noreferrer">📶 Abrir mapa</a>
+                    </div>
+                    <div class="radio-group">
+                        <label class="radio-btn"><input type="radio" name="cobertura" value="Com cobertura" onchange="atualizarTela()"><span>Com cobertura</span></label>
+                        <label class="radio-btn"><input type="radio" name="cobertura" value="Cobertura parcial" onchange="atualizarTela()"><span>Parcial</span></label>
+                        <label class="radio-btn"><input type="radio" name="cobertura" value="Sem cobertura prevista" onchange="atualizarTela()"><span>Sem cobertura</span></label>
+                    </div>
+                    <div class="radio-group">
+                        <label class="radio-btn"><input type="radio" name="coberturaLocal" value="ocorre só neste endereço"><span>Só neste endereço</span></label>
+                        <label class="radio-btn"><input type="radio" name="coberturaLocal" value="ocorre em vários locais"><span>Em vários locais</span></label>
+                    </div>
+                    <div class="aviso aviso-alerta" id="aviso-sem-cobertura" style="display:none">Sem cobertura prevista: registre e encaminhe conforme o procedimento interno.</div>
+                    <p class="passo-nota">O mapa é só uma referência: obstáculos, ambiente e o aparelho podem mudar o sinal real.</p>
+                </div>
+
+                <!-- Modo avião -->
+                <div class="passo">
+                    <div class="passo-header">
+                        <span class="passo-num">2</span>
+                        <span class="passo-titulo">Modo avião (liga, espera 30s, desliga)</span>
+                        <button type="button" class="btn-mini" onclick="copiarInstrucao('modoAviao', this)">📋 Instrução</button>
+                    </div>
+                    <div class="radio-group resultado-group">
+                        <label class="radio-btn res-ok"><input type="radio" name="modoAviao" value="Resolveu"><span>✅ Resolveu</span></label>
+                        <label class="radio-btn res-falha"><input type="radio" name="modoAviao" value="Sem alteração"><span>❌ Sem alteração</span></label>
+                        <label class="radio-btn res-na"><input type="radio" name="modoAviao" value="Não realizado"><span>Não realizado</span></label>
+                    </div>
+                </div>
+
+                <!-- Reinicialização -->
+                <div class="passo">
+                    <div class="passo-header">
+                        <span class="passo-num">3</span>
+                        <span class="passo-titulo">Reiniciar o aparelho</span>
+                        <button type="button" class="btn-mini" onclick="copiarInstrucao('reiniciar', this)">📋 Instrução</button>
+                    </div>
+                    <div class="radio-group resultado-group">
+                        <label class="radio-btn res-ok"><input type="radio" name="reinicio" value="Resolveu"><span>✅ Resolveu</span></label>
+                        <label class="radio-btn res-falha"><input type="radio" name="reinicio" value="Sem alteração"><span>❌ Sem alteração</span></label>
+                        <label class="radio-btn res-na"><input type="radio" name="reinicio" value="Não realizado"><span>Não realizado</span></label>
+                    </div>
+                </div>
+
+                <!-- Chip -->
+                <div class="passo">
+                    <div class="passo-header">
+                        <span class="passo-num">4</span>
+                        <span class="passo-titulo">Chip e linha selecionada</span>
+                        <button type="button" class="btn-mini" onclick="copiarInstrucao('chip', this)">📋 Instrução</button>
+                    </div>
+                    <label class="field-subtitle">Chip reconhecido pelo aparelho?</label>
+                    <div class="radio-group">
+                        <label class="radio-btn res-ok"><input type="radio" name="chipReconhecido" value="Sim"><span>Sim</span></label>
+                        <label class="radio-btn res-falha"><input type="radio" name="chipReconhecido" value="Não"><span>Não</span></label>
+                    </div>
+                    <label class="field-subtitle">Linha CedNet selecionada p/ chamadas e dados (dual chip)?</label>
+                    <div class="radio-group">
+                        <label class="radio-btn res-ok"><input type="radio" name="linhaSelecionada" value="Já estava correta"><span>Já estava</span></label>
+                        <label class="radio-btn res-ok"><input type="radio" name="linhaSelecionada" value="Corrigida e resolveu"><span>Corrigida e resolveu</span></label>
+                        <label class="radio-btn res-falha"><input type="radio" name="linhaSelecionada" value="Corrigida, sem alteração"><span>Corrigida, sem alteração</span></label>
+                        <label class="radio-btn res-na"><input type="radio" name="linhaSelecionada" value="Aparelho com um chip só"><span>Um chip só</span></label>
+                    </div>
+                    <label class="field-subtitle">Teste em outro aparelho compatível</label>
+                    <div class="radio-group">
+                        <label class="radio-btn res-ok"><input type="radio" name="outroAparelho" value="Funcionou no outro aparelho"><span>Funcionou</span></label>
+                        <label class="radio-btn res-falha"><input type="radio" name="outroAparelho" value="Falhou também no outro aparelho"><span>Falhou também</span></label>
+                        <label class="radio-btn res-na"><input type="radio" name="outroAparelho" value="Não realizado"><span>Não realizado</span></label>
+                    </div>
+                </div>
+
+                <!-- APN -->
+                <div class="passo" id="passo-apn">
+                    <div class="passo-header">
+                        <span class="passo-num">5</span>
+                        <span class="passo-titulo">APN (internet móvel)</span>
+                        <button type="button" class="btn-mini" onclick="copiarInstrucao('apn', this)">📋 Instrução</button>
+                    </div>
+                    <div class="apn-box">APN a usar: <strong id="apn-valor">TIM = surf.br · Vivo = isp.br</strong></div>
+                    <details class="guia">
+                        <summary>Passo a passo <span class="guia-so">(Android)</span></summary>
+                        <ol class="guia-lista" data-so="Android">
+                            <li>Configurações → Conexões ou Rede e Internet.</li>
+                            <li>Redes móveis → Nomes dos pontos de acesso (APN).</li>
+                            <li>Selecione a APN existente ou crie uma nova.</li>
+                            <li>No campo APN, informe <strong class="apn-inline">surf.br / isp.br</strong>.</li>
+                            <li>Salve, selecione a APN e confira se os dados móveis estão ligados.</li>
+                        </ol>
+                        <ol class="guia-lista" data-so="iOS" style="display:none">
+                            <li>Ajustes → Celular (ou Dados Móveis).</li>
+                            <li>Selecione a linha CedNet, se houver mais de um chip.</li>
+                            <li>Rede de Dados Celulares (se disponível).</li>
+                            <li>Nos campos de APN de dados celulares, informe <strong class="apn-inline">surf.br / isp.br</strong>.</li>
+                            <li>Volte e confira se os dados celulares estão ligados.</li>
+                        </ol>
+                        <p class="passo-nota">Não altere outros campos da APN sem orientação técnica. Em alguns iPhones o campo não pode ser editado.</p>
+                    </details>
+                    <div class="radio-group resultado-group">
+                        <label class="radio-btn res-ok"><input type="radio" name="apn" value="Ajustada e resolveu"><span>✅ Ajustada e resolveu</span></label>
+                        <label class="radio-btn res-falha"><input type="radio" name="apn" value="Já estava correta, sem alteração"><span>Já estava correta</span></label>
+                        <label class="radio-btn res-falha"><input type="radio" name="apn" value="Ajustada, sem alteração"><span>❌ Ajustada, sem alteração</span></label>
+                        <label class="radio-btn res-falha"><input type="radio" name="apn" value="Bloqueada para edição no aparelho"><span>🔒 Bloqueada</span></label>
+                        <label class="radio-btn res-na"><input type="radio" name="apn" value="Não aplicável"><span>Não aplicável</span></label>
+                    </div>
+                </div>
+
+                <!-- Seleção manual de rede -->
+                <div class="passo">
+                    <div class="passo-header">
+                        <span class="passo-num">6</span>
+                        <span class="passo-titulo">Seleção manual de rede</span>
+                        <button type="button" class="btn-mini" onclick="copiarInstrucao('rede', this)">📋 Instrução</button>
+                    </div>
+                    <details class="guia">
+                        <summary>Passo a passo <span class="guia-so">(Android)</span></summary>
+                        <ol class="guia-lista" data-so="Android">
+                            <li>Configurações → Conexões ou Rede e Internet → Redes móveis.</li>
+                            <li>Operadoras de rede (ou Selecionar rede).</li>
+                            <li>Desative a seleção automática e aguarde a busca.</li>
+                            <li>Selecione a rede autorizada e aguarde o registro.</li>
+                            <li>No final, volte para a seleção automática.</li>
+                        </ol>
+                        <ol class="guia-lista" data-so="iOS" style="display:none">
+                            <li>Ajustes → Celular (ou Dados Móveis) → linha CedNet.</li>
+                            <li>Seleção de Rede → desative Automática.</li>
+                            <li>Aguarde a busca e selecione a rede autorizada.</li>
+                            <li>No final, volte para Automática.</li>
+                        </ol>
+                        <p class="passo-nota">Não escolha uma rede só porque apareceu na lista. Se o registro falhar, anote a mensagem e volte para a seleção automática.</p>
+                    </details>
+                    <label class="field-subtitle">Rede selecionada</label>
+                    <div class="radio-group">
+                        <label class="radio-btn"><input type="radio" name="redeSelecionada" value="TIM"><span>TIM</span></label>
+                        <label class="radio-btn"><input type="radio" name="redeSelecionada" value="Vivo"><span>Vivo</span></label>
+                        <label class="radio-btn"><input type="radio" name="redeSelecionada" value="combinada (TIM + Vivo)"><span>Combinada (TIM + Vivo)</span></label>
+                    </div>
+                    <div class="radio-group resultado-group">
+                        <label class="radio-btn res-ok"><input type="radio" name="buscaRede" value="Registrou e resolveu"><span>✅ Registrou e resolveu</span></label>
+                        <label class="radio-btn res-falha"><input type="radio" name="buscaRede" value="Registrou, sem alteração"><span>Registrou, sem alteração</span></label>
+                        <label class="radio-btn res-falha"><input type="radio" name="buscaRede" value="Falha no registro"><span>❌ Falha no registro</span></label>
+                        <label class="radio-btn res-na"><input type="radio" name="buscaRede" value="Não realizado"><span>Não realizado</span></label>
+                    </div>
+                </div>
+
+                <!-- Teste de chamadas -->
+                <div class="passo" id="passo-chamadas" style="display:none">
+                    <div class="passo-header">
+                        <span class="passo-num">7</span>
+                        <span class="passo-titulo">Teste de chamadas</span>
+                        <button type="button" class="btn-mini" onclick="copiarInstrucao('chamada', this)">📋 Instrução</button>
+                    </div>
+
+                    <div id="bloco-recebe" style="display:none">
+                        <label class="field-subtitle">Recebimento: alguém liga PARA a linha</label>
+                        <div class="linha-dupla">
+                            <input type="text" id="origemNumero" placeholder="Número de origem" maxlength="15" oninput="mascaraContato(this)">
+                            <div class="hora-wrap">
+                                <input type="text" id="origemHora" placeholder="Horário">
+                                <button type="button" class="btn-agora" onclick="preencherAgora('origemHora')" title="Usar horário atual">🕒</button>
+                            </div>
+                        </div>
+                        <select id="origemResultado">
+                            <option value="">Resultado da chamada…</option>
+                            <option>Chamada completada normalmente</option>
+                            <option>Direcionada para caixa postal</option>
+                            <option>Número indisponível ou fora de área</option>
+                            <option>Chamada encerrada imediatamente</option>
+                            <option>Chamada não completada / outra mensagem de erro</option>
+                        </select>
+                    </div>
+
+                    <div id="bloco-realiza" style="display:none">
+                        <label class="field-subtitle">Realização: o cliente liga DA linha</label>
+                        <div class="linha-dupla">
+                            <input type="text" id="destinoNumero" placeholder="Número de destino" maxlength="15" oninput="mascaraContato(this)">
+                            <div class="hora-wrap">
+                                <input type="text" id="destinoHora" placeholder="Horário">
+                                <button type="button" class="btn-agora" onclick="preencherAgora('destinoHora')" title="Usar horário atual">🕒</button>
+                            </div>
+                        </div>
+                        <select id="destinoResultado">
+                            <option value="">Resultado da chamada…</option>
+                            <option>Chamada completada normalmente</option>
+                            <option>Chamada encerrada imediatamente</option>
+                            <option>Mensagem de chamada não permitida</option>
+                            <option>Mensagem de falha de conexão ou indisponibilidade</option>
+                            <option>Sem áudio ou falha após atender</option>
+                        </select>
+                        <div class="radio-group">
+                            <label class="radio-btn"><input type="radio" name="destinos" value="com todos os destinos"><span>Todos os destinos</span></label>
+                            <label class="radio-btn"><input type="radio" name="destinos" value="só com números específicos"><span>Só números específicos</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="sep">
+
+                <div class="field">
+                    <label for="mensagensErro">Mensagens de erro exibidas</label>
+                    <input type="text" id="mensagensErro" placeholder="Ex: &quot;Somente chamadas de emergência&quot;">
+                </div>
+                <div class="field">
+                    <label for="evidencias">Evidências (prints)</label>
+                    <input type="text" id="evidencias" placeholder="Ex: print da tela de sinal anexado no OPA">
+                </div>
+            </div>
+
+            <!-- 3. Resultado ------------------------------------------------------------------------------------------------->
+            <div class="card">
+                <p class="card-title">3. Resultado</p>
+
+                <div class="field">
+                    <label class="field-subtitle">Serviço normalizou?</label>
+                    <div class="radio-group">
+                        <label class="radio-btn res-ok"><input type="radio" name="normalizou" value="sim" onchange="toggleCards(this.value, { sim: 'bloco-resolvido', nao: 'bloco-escalar' })"><span>Sim</span></label>
+                        <label class="radio-btn res-falha"><input type="radio" name="normalizou" value="nao" onchange="toggleCards(this.value, { sim: 'bloco-resolvido', nao: 'bloco-escalar' })"><span>Não, escalar</span></label>
+                    </div>
+                </div>
+
+                <div id="bloco-resolvido" style="display:none">
+                    <div class="field">
+                        <label for="obsResolucao">Observação (opcional)</label>
+                        <textarea id="obsResolucao" placeholder="Ex: Cliente confirmou navegação e chamadas normais."></textarea>
+                    </div>
+                    <button class="btn-copy" onclick="copiarResolucaoMovel(this)">📋 Copiar Resolução N1</button>
+                </div>
+
+                <div id="bloco-escalar" style="display:none">
+                    <div class="field">
+                        <label for="conclusao">Conclusão do Nível I</label>
+                        <textarea id="conclusao" placeholder="Descreva o comportamento observado após os testes.&#10;Ex: Aparelho reconhece o chip, mas segue sem sinal mesmo após busca manual. Outro aparelho com o mesmo chip também sem sinal."></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="equipe">Encaminhar para</label>
+                        <input type="text" id="equipe" value="TIP (Movidesk)">
+                    </div>
+                    <div class="field">
+                        <label for="motivoEscalonamento">Motivo do escalonamento</label>
+                        <input type="text" id="motivoEscalonamento" placeholder="Ex: Falha persiste após todos os testes do N1">
+                    </div>
+                    <div class="aviso">Não envie ticket genérico ("chip sem funcionar"). O botão abaixo confere se os dados obrigatórios estão preenchidos.</div>
+                    <div class="btn-group">
+                        <button class="btn-copy" onclick="copiarAssuntoMovel(this)">📋 Assunto</button>
+                        <button class="btn-copy" onclick="copiarChamadoMovel(this)">📋 Copiar Ticket TIP</button>
+                    </div>
+                    <a class="btn-link btn-link-full" href="https://tip.movidesk.com/" target="_blank" rel="noopener noreferrer">🎫 Abrir Movidesk</a>
+                </div>
+
+                <hr class="sep">
+                <button class="btn-clear btn-clear-full" onclick="limparTelefoniaMovel()">🗑 Limpar atendimento</button>
+            </div>
+
+            <!-- Watermark ---------------------------------------------------------------------------------------------------->
+            <div class="card">
+                <div class="watermark">Desenvolvido por Pietro de Alexandria Picoli — <a href="https://github.com/PietroAlexandria" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+            </div>
+        </div>
+
+        <div class="history-container minimized" id="sidebar-panel">
+            <div class="panel-tabs">
+                <button class="panel-tab-btn" onclick="openPanel('historico')" title="Histórico">📋</button>
+                <button class="panel-tab-btn" onclick="openPanel('notepad')" title="Bloco de Notas">📝</button>
+            </div>
+            <div class="history-header">
+                <span id="panel-title">📋 Histórico</span>
+                <div style="display:flex;align-items:center;gap:6px">
+                    <button id="history-minimize-btn" class="history-minimize-btn" onclick="closePanel()" title="Fechar painel">▶</button>
+                    <button id="btn-limpar-historico" onclick="limparHistorico()">Limpar tudo</button>
+                    <button id="btn-copiar-notepad" onclick="copiarNotepad()" style="display:none">📋 Copiar</button>
+                    <button id="btn-limpar-notepad" onclick="limparNotepad()" style="display:none">Limpar</button>
+                </div>
+            </div>
+            <div class="history-content">
+                <div id="history-module" style="display:none">
+                    <div id="history-panel"></div>
+                </div>
+                <div id="notepad-module" style="display:none">
+                    <textarea id="notepad-textarea" class="notepad-textarea" placeholder="Anotações rápidas..."></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/sharedFunctions/functionDarkMode.js"      ></script>
+    <script src="/js/sharedFunctions/functionMostrarAlerta.js" ></script>
+    <script src="/js/sharedFunctions/functionToggleCards.js"   ></script>
+    <script src="/js/sharedFunctions/functionContact.js"       ></script>
+    <script src="/js/sharedFunctions/functionButtonsCopy.js"   ></script>
+    <script src="/js/sharedFunctions/functionCardHistory.js"   ></script>
+    <script src="/js/sharedFunctions/functionStatusPanel.js"   ></script>
+    <script src="/js/options-js/telefonia-movel.js"            ></script>
+    <script src="/js/sharedFunctions/functionProtocoloOpa.js"  ></script>
+    <script src="/js/sharedFunctions/functionPreencherColeta.js"></script>
+    <div id="toast" class="toast"></div>
+</body>
+</html>
