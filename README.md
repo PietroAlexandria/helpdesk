@@ -5,7 +5,7 @@
 [![Node.js](https://img.shields.io/badge/Node.js-20.19%2B-339933?style=flat-square&logo=nodedotjs)](https://nodejs.org/)
 [![Express](https://img.shields.io/badge/Express-5.x-000000?style=flat-square&logo=express)](https://expressjs.com/)
 [![Deploy](https://img.shields.io/badge/Deploy-Render-46E3B7?style=flat-square&logo=render)](https://helpdesk-izcw.onrender.com)
-[![License](https://img.shields.io/badge/License-ISC-blue?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/License-Propriet%C3%A1rio-red?style=flat-square)](LICENSE)
 
 ---
 
@@ -61,6 +61,11 @@ helpdesk/
 ├── eslint.config.js                   # Configuração do ESLint (npm run lint)
 ├── package.json
 ├── .env.example                       # Exemplo de variáveis de ambiente
+├── docs/                              # Documentação (fora o README)
+│   ├── TESTE-PPPOE.md                 # Roteiro de teste da consulta PPPoE no concentrador real
+│   └── IMPLANTACAO-WINDOWS.md         # Implantação na rede interna (Windows + Caddy/HTTPS)
+├── deploy/
+│   └── Caddyfile.exemplo              # Proxy HTTPS que só aceita a rede interna/VPN
 ├── .gitattributes                     # Padroniza fim de linha em LF
 │
 ├── tests/
@@ -202,6 +207,7 @@ e use `IXC_HOST=http://localhost:4000`.
 | `GET` | `/sva` | Módulo suporte de SVA's |
 | `GET` | `/pagamento` | Módulo financeiro |
 | `GET` | `/duvidas` | Módulo dúvidas |
+| `GET` | `/consulta-pppoe` | Tela só de consulta da sessão PPPoE no concentrador (pede a `SENHA_PPPOE`) |
 | `GET` | `/status` | Status dos serviços (Meta, YouTube, Google, Microsoft...) — "DownDetector" interno |
 | `GET` | `/login-n2` | Página de login do Nível 2 |
 | `GET` | `/nivel2` | Menu exclusivo do Nível 2 (exige cookie de sessão N2) |
@@ -214,6 +220,7 @@ e use `IXC_HOST=http://localhost:4000`.
 | `POST` | `/api/auth/operador` | Autentica senha de operador (N1/N2) e emite JWT (`x-op-token`) |
 | `GET` | `/api/ixc/contrato/:id` | Consulta contrato no IXC (cliente, PPPoE, fibra). Exige operador ou N2 |
 | `POST` | `/api/ixc/desconectar/:idLogin` | Derruba a sessão PPPoE (body: `idContrato`). Exige operador ou N2; auditado |
+| `GET` | `/api/pppoe/:login` | Sessão PPPoE ao vivo no concentrador Huawei via SSH (IP, MAC, plano/QoS, tempo online, consumo). Exige token da consulta PPPoE (`x-pppoe-token`, via `POST /api/auth/pppoe` com `SENHA_PPPOE`) ou N2; 10/min por IP, o mesmo login 1x a cada 15s e no máximo 2 sessões SSH simultâneas; auditado com id de sessão. O token PPPoE tem escopo próprio e não abre nenhuma outra rota. Nas telas Sem Conexão e Conexão Lenta há o bloco "Consulta PPPoE". Teste no equipamento real: [docs/TESTE-PPPOE.md](docs/TESTE-PPPOE.md) |
 | `GET` | `/api/status` | Estado atual dos serviços monitorados (sondas HTTP + páginas de status oficiais, atualizado a cada 60s). Exige operador ou N2 |
 
 ---
@@ -227,6 +234,14 @@ e use `IXC_HOST=http://localhost:4000`.
 | `IXC_USER_ID` | — | ID do usuário para autenticação na API do IXC |
 | `IXC_TOKEN` | — | Token de acesso à API do IXC |
 | `IXC_TIMEOUT_MS` | `15000` | Tempo máximo de espera por resposta do IXC |
+| `PPPOE_SSH_HOST` | — | Concentrador (BRAS Huawei) consultado por `/api/pppoe/:login` |
+| `PPPOE_SSH_PORT` | `22` | Porta SSH do concentrador |
+| `PPPOE_SSH_USER` / `PPPOE_SSH_PASS` | — | Usuário SSH **somente leitura** do concentrador |
+| `PPPOE_SSH_HOST_FINGERPRINT` | — | Opcional: fixa a chave do host (`SHA256:...` do `ssh-keygen -lf`) |
+| `PPPOE_SSH_TIMEOUT_MS` | `15000` | Tempo máximo de uma consulta PPPoE |
+| `SENHA_PPPOE` | — | Senha que libera a consulta PPPoE nas telas (separada da de operador; N2 também acessa). Use 12+ caracteres; trocar a senha invalida todos os acessos já liberados |
+| `PPPOE_TOKEN_EXPIRES_IN` | `8h` | Validade do acesso liberado pela `SENHA_PPPOE` |
+| `PPPOE_MAX_SIMULTANEAS` | `2` | Máximo de sessões SSH simultâneas no concentrador (excedente recebe 503) |
 | `SENHA_N2` | — | Senha de acesso aos módulos restritos do Nível 2 |
 | `SENHA_OPERADOR` | — | Senha de operador (N1/N2) para usar as rotas `/api/ixc/*` |
 | `JWT_SECRET` | — | **Obrigatório.** Segredo dos tokens JWT (o servidor não sobe sem ele) |
@@ -235,8 +250,11 @@ e use `IXC_HOST=http://localhost:4000`.
 | `AUDIT_STDOUT` | `1` | `0` desliga a auditoria no stdout |
 | `STATUS_MONITOR` | `1` | `0` desliga a coleta em segundo plano do status dos serviços (lista em `statusModules/statusConfig.js`) |
 
-> O servidor usa `trust proxy` (1 nível) para obter o IP real atrás do proxy do Render —
-> necessário para o rate limit de login (10 falhas por IP em 15 min).
+| `HOST` | todas as interfaces | Endereço em que o servidor escuta. Na rede interna use `127.0.0.1` (só o proxy HTTPS local chega nele) |
+| `TRUST_PROXY` | `1` | Proxy confiável para obter o IP real do cliente (rate limit). `1` no Render; `loopback` com Caddy/IIS na mesma máquina; `0` sem proxy |
+
+> **Rede interna (Windows + HTTPS):** passo a passo em [docs/IMPLANTACAO-WINDOWS.md](docs/IMPLANTACAO-WINDOWS.md) —
+> necessário para a consulta PPPoE, já que o SSH do concentrador só responde de dentro da rede.
 
 ---
 
