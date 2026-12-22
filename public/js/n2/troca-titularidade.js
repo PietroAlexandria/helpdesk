@@ -121,6 +121,7 @@ Modelo Roteador: ${modeloRoteador || '-'}
 MAC Roteador: ${macRoteador || '-'}
 Serial Number Roteador: ${serialRoteador || '-'}`
         : `Dados importados.
+Modelo ${termo}: ${modeloOnu || '-'}
 MAC ${termo}: ${macOnu}
 Serial Number ${termo}: ${serialOnu || '-'}`;
 
