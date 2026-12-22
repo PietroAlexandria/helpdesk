@@ -121,7 +121,7 @@ function copyPatchCordRadio(botao) {
 }
 
 function copyTemplateVerificacaoUrbana(botao) {
-    const texto = `Verifiquei e é necessário realizar uma visita técnica com custo no local, pois o serviço seria uma Verificação de Rede Interna.\nO valor do serviço é de R$ 150,00. Sendo necessário realizar o pagamento antecipado.\nCaso haja necessidade de realizar algum serviço com cobrança no local, será informado pelo técnico e cobrado na próxima mensalidade.\n\nCustos adicionais caso deseje realizar no local:\nPassagem de cabo por Cômodo adicional: R$ 75,00\nMetragem de cabo de rede (caso necessário): R$ 4,20\nConector RJ45 (cada): R$ 2,50`;
+    const texto = `Verifiquei e é necessário realizar uma visita técnica com custo no local, pois o serviço seria uma Verificação de Rede Interna.\nO valor do serviço é de R$ 150,00. Sendo necessário realizar o pagamento antecipado.\n\nO técnico irá avaliar a situação no local. Caso sejam necessárias mais configurações ou outros serviços, poderá haver um valor adicional, que será informado pelo técnico no momento da visita. O serviço adicional só será realizado com a sua autorização e o valor será cobrado na próxima mensalidade.\n\nCustos adicionais caso deseje realizar no local:\nPassagem de cabo por Cômodo adicional: R$ 75,00\nMetragem de cabo de rede (caso necessário): R$ 4,20\nConector RJ45 (cada): R$ 2,50`;
     copiarTextoTemplate(texto, botao);
 }
 
@@ -554,14 +554,14 @@ const TEMPLATES_CATALOGO = [
         screens: ['/servicos', '/verificacao-rede', '/conexao-lenta'],
         categoria: '🧰 Valores e Prazos (Para Enviar ao Cliente)',
         titulo: '🏠 Valores: Verificação Rede Interna Urbana (R$ 150)',
-        texto: `Verifiquei e é necessário realizar uma visita técnica com custo no local, pois o serviço seria uma Verificação de Rede Interna.\nO valor do serviço é de R$ 150,00. Sendo necessário realizar o pagamento antecipado.\nCaso haja necessidade de realizar algum serviço com cobrança no local, será informado pelo técnico e cobrado na próxima mensalidade.\n\nCustos adicionais caso deseje realizar no local:\nPassagem de cabo por Cômodo adicional: R$ 75,00\nMetragem de cabo de rede (caso necessário): R$ 4,20\nConector RJ45 (cada): R$ 2,50`
+        texto: `Verifiquei e é necessário realizar uma visita técnica com custo no local, pois o serviço seria uma Verificação de Rede Interna.\nO valor do serviço é de R$ 150,00. Sendo necessário realizar o pagamento antecipado.\n\nO técnico irá avaliar a situação no local. Caso sejam necessárias mais configurações ou outros serviços, poderá haver um valor adicional, que será informado pelo técnico no momento da visita. O serviço adicional só será realizado com a sua autorização e o valor será cobrado na próxima mensalidade.\n\nCustos adicionais caso deseje realizar no local:\nPassagem de cabo por Cômodo adicional: R$ 75,00\nMetragem de cabo de rede (caso necessário): R$ 4,20\nConector RJ45 (cada): R$ 2,50`
     },
     {
         id: 'servicos-verificacao-rural',
         screens: ['/servicos', '/verificacao-rede', '/conexao-lenta'],
         categoria: '🧰 Valores e Prazos (Para Enviar ao Cliente)',
         titulo: '🌾 Valores: Verificação Rural (R$ 160)',
-        texto: `Verifiquei e é necessário realizar uma visita técnica com custo no local, pois o serviço seria uma Verificação de Rede Interna.\nO valor do serviço é de R$ 160,00. Sendo necessário realizar o pagamento antecipado.\nCaso haja necessidade de realizar algum serviço com cobrança no local, será informado pelo técnico e cobrado na próxima mensalidade.\n\nCustos adicionais caso deseje realizar no local:\nPassagem de cabo por Cômodo adicional: R$ 75,00\nMetragem de cabo de rede (caso necessário): R$ 4,20\nConector RJ45 (cada): R$ 2,50`
+        texto: `Verifiquei e é necessário realizar uma visita técnica com custo no local, pois o serviço seria uma Verificação de Rede Interna.\nO valor do serviço é de R$ 160,00. Sendo necessário realizar o pagamento antecipado.\n\nO técnico irá avaliar a situação no local. Caso sejam necessárias mais configurações ou outros serviços, poderá haver um valor adicional, que será informado pelo técnico no momento da visita. O serviço adicional só será realizado com a sua autorização e o valor será cobrado na próxima mensalidade.\n\nCustos adicionais caso deseje realizar no local:\nPassagem de cabo por Cômodo adicional: R$ 75,00\nMetragem de cabo de rede (caso necessário): R$ 4,20\nConector RJ45 (cada): R$ 2,50`
     },
     {
         id: 'servicos-config-urbana',
