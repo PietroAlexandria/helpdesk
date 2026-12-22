@@ -142,7 +142,7 @@ OLT: ${olt}
 PON: ${pon}
 CAIXA: ${caixa}
 Modo de Operação: ${modo} (${modo === 'Bridge' ? 'ONU + Roteador' : 'ONT'})
-MAC ${termo}: ${macOnu}
+MAC ${termo}: ${macOnu}${serialOnu ? `\nSerial Number ${termo}: ${serialOnu}` : ''}
 ${termo} renomeada via IXC para:
 ${nomeOnuStr}${obs ? `
 
