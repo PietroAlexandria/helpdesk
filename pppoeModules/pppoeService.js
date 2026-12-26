@@ -4,6 +4,7 @@
 // responde o "[Y/N]" do final e sai quando o prompt <host> volta.
 const { Client } = require('ssh2');
 const { interpretarAccessUser } = require('./huaweiParser');
+const { criarServicoOLT } = require('./oltService');
 
 // Só aceita logins "normais" — impede injeção de comandos no CLI do concentrador
 const LOGIN_VALIDO = /^[A-Za-z0-9._@-]{1,64}$/;
@@ -95,13 +96,30 @@ function executarNoConcentrador(comando, { timeoutMs = Number(process.env.PPPOE_
 }
 
 // `executar` é injetável para os testes não precisarem de um concentrador real
-function criarServicoPPPoE({ executar = executarNoConcentrador } = {}) {
-  async function consultar(loginBruto) {
+// `olt` também: com { sinal: true } a consulta busca o dB da ONU na OLT (tela DB Elevado)
+function criarServicoPPPoE({ executar = executarNoConcentrador, olt = criarServicoOLT() } = {}) {
+  async function consultar(loginBruto, { sinal = false } = {}) {
     const login = String(loginBruto || '').trim();
     if (!LOGIN_VALIDO.test(login)) throw erroComCodigo('Login PPPoE inválido', 'LOGIN_INVALIDO');
 
     const bruto = await executar(`display access-user username ${login} verbose`);
-    return interpretarAccessUser(bruto, login);
+    const resultado = interpretarAccessUser(bruto, login);
+    if (!sinal) return resultado;
+
+    // Sem sessão no Ultron não há VLAN para saber a OLT
+    if (!resultado.online) return { ...resultado, sinalDb: null, sinal: { erro: 'Login offline no Ultron: sem VLAN para achar a OLT.' } };
+    if (!olt.configurado()) return { ...resultado, sinalDb: null, sinal: { erro: 'Consulta na OLT não configurada no servidor (OLT_* no .env).' } };
+    try {
+      const onu = await olt.consultarSinal(login, resultado.vlan);
+      return { ...resultado, sinalDb: onu.rxDbm, sinal: onu };
+    } catch (err) {
+      // O Ultron respondeu: devolve o que tem e explica por que o dB não veio
+      const conhecido = ['SEM_NUMERO', 'OLT_DESCONHECIDA', 'ONU_NAO_ENCONTRADA', 'ETIMEDOUT'].includes(err.code);
+      const msg = conhecido ? err.message
+        : err.level === 'client-authentication' ? 'A OLT recusou o usuário/senha SSH configurados.'
+          : 'Não foi possível consultar a OLT.';
+      return { ...resultado, sinalDb: null, sinal: { erro: msg } };
+    }
   }
 
   return { consultar, configurado };

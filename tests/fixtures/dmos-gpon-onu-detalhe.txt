@@ -1,0 +1,36 @@
+OLT1-TESTE# show interface gpon 1/1/6 onu 6
+ Last updated            : 2026-12-15 13:04:38 UTC-3
+
+ ID                      : 6
+ Serial Number           : ZTEG00000006
+ Password                :
+ Uptime                  : 1 day, 01:40
+ Last Seen Online        : N/A
+ Vendor ID               : ZTEG
+ Equipment ID            : F670LV9.0
+ Name                    : CX_49-7257-Ciclana_Rosa
+ Operational state       : Up
+ Primary status          : Active
+ Distance                : 3 [km]
+ IPv4 mode               : Not configured
+ IPv4 address            :
+ IPv4 default gateway    :
+ IPv4 VLAN               :
+ IPv4 CoS                :
+ Line Profile            : ULTRON-560-ROUTER
+ Service Profile         : Service_Router
+ RG Profile              :
+ RG One Shot Provision   : Not provisioned
+ TR069 ACS Profile       :
+ SNMP                    : Disabled
+ Allocated bandwidth     : 1024 fixed, 1024 assured+fixed [kbit/s]
+ Upstream-FEC            : Enabled
+ Anti Rogue ONU isolate  : Disabled
+ Version                 : V9.0
+ Active FW               : V9.0.11P3N10 valid, committed
+ Standby FW              : V9.0.11P1N10B valid, not committed
+ Software Download State : None
+ Rx Optical Power [dBm]  : -25.85
+ Tx Optical Power [dBm]  : 1.31
+
+OLT1-TESTE#

@@ -6,6 +6,7 @@
     <title>Conexão Lenta - CedNet Helpdesk</title>
     <link rel="icon" href="/images/LogoCedNet.ico">
     <link rel="stylesheet" href="/css/conexao-lenta.css">
+    <link rel="stylesheet" href="/css/db-elevado.css">
     <link rel="stylesheet" href="/css/sharedCss/darkMode.css">
     <link rel="stylesheet" href="/css/sharedCss/historicoCard.css">
     <link rel="stylesheet" href="/css/sharedCss/btnCopyAx.css">
@@ -113,7 +114,11 @@
 
                     <hr class="sep">
 
-                    <div class="field pppoe-consulta" data-destino="loginpppoe"></div>
+                    <div class="field pppoe-consulta" id="pppoe-consulta-fibra" data-destino="loginpppoe" data-sinal="1"></div>
+                    <div id="db-alerta-cl" class="db-alerta-cl" style="display:none">
+                        <span id="db-alerta-cl-texto"></span><br>
+                        <button type="button" class="btn-copy" onclick="irParaDbElevado()">📉 Agendar DB Elevado</button>
+                    </div>
 
                     <hr class="sep">
 

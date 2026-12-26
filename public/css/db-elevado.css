@@ -1,0 +1,65 @@
+/* DB Elevado — complementa conexao-lenta.css */
+
+.field input[type="text"] { width: 100%; box-sizing: border-box; }
+
+.radio-btn input[type="radio"][value="manutencaoSim"]:checked + span {
+    background: #dc2626;
+    border-color: #dc2626;
+}
+.radio-btn input[type="radio"][value="manutencaoNao"]:checked + span {
+    background: #16a34a;
+    border-color: #16a34a;
+}
+
+.db-consulta { display: flex; gap: 8px; align-items: center; }
+.db-consulta input { flex: 1; }
+.db-consulta .btn-copy { width: auto; margin-top: 0; white-space: nowrap; }
+
+.db-status {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+.db-alto { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+.db-ok   { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+
+.db-hint {
+    margin: 6px 0 0;
+    font-size: 0.78rem;
+    color: #64748b;
+}
+
+.db-preview {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: inherit;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    background: #f8fafc;
+    border: 1.5px dashed #dbe4f0;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 0;
+    color: #334155;
+}
+
+/* Alerta de DB elevado dentro da Conexão Lenta */
+.db-alerta-cl {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+    color: #b91c1c;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+.db-alerta-cl .btn-copy { margin-top: 8px; background: #dc2626; }
+
+:root.dark .db-alto,
+:root.dark .db-alerta-cl { background: rgba(220, 38, 38, 0.15); color: #fca5a5; border-color: rgba(220, 38, 38, 0.4); }
+:root.dark .db-ok   { background: rgba(22, 163, 74, 0.15); color: #86efac; border-color: rgba(22, 163, 74, 0.4); }
+:root.dark .db-hint { color: #94a3b8; }
+:root.dark .db-preview { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.12); color: #e2e8f0; }

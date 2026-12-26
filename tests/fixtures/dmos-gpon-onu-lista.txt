@@ -1,0 +1,15 @@
+OLT1-TESTE# show interface gpon 1/1/6 onu
+  Itf     ONU ID   Serial Number   Oper State   Software Download State      Name
+--------  ------   -------------   ----------   --------------------------   ------------------------------------------------
+1/1/6     0        DACM00000001    Up           None                         CX50-6605-Fulano_de_Tal
+1/1/6     5        ZTEG00000005    Up           None                         CX_48-36503-Beltrana_Souza
+1/1/6     6        ZTEG00000006    Up           None                         CX_49-7257-Ciclana_Rosa
+1/1/6     18       ZTEG00000018    Down         None                         CTO_47A-42191-Maria_Teste
+1/1/6     20       ZTEG00000020    Down         None                         nomesemnumerodologin
+1/1/6     26       ZTEG00000026    Up           None                         6589-Joana_Exemplo
+1/1/6     38       ZTEG00000038    Up           None                         IPP_CX_50_Carlos_Exemplo
+1/1/6     47       DACM00000047    Up           None                         CX_49-43971-Joao_Exemplo
+1/1/6     51       DACM00000051    Down         None                         CX_49-43971-Joao_Exemplo
+1/1/6     52       ZTEG00000052    Up           None                         Cx_50_24199_deise_exemplo
+1/1/6     53       DACM00000053    Up           None                         CX50-172571-Outro_Cliente
+OLT1-TESTE#

@@ -82,6 +82,12 @@ describe('infraestrutura', () => {
     assert.match(r.text, /Telefonia Móvel/);
   });
 
+  test('/db-elevado serve a tela de agendamento de DB elevado', async () => {
+    const r = await request(app).get('/db-elevado');
+    assert.equal(r.status, 200);
+    assert.match(r.text, /DB Elevado/);
+  });
+
   test('rota inexistente retorna 404', async () => {
     assert.equal((await request(app).get('/naoexiste')).status, 404);
   });

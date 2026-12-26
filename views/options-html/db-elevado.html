@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DB Elevado - CedNet Helpdesk</title>
+    <link rel="icon" href="/images/LogoCedNet.ico">
+    <link rel="stylesheet" href="/css/conexao-lenta.css">
+    <link rel="stylesheet" href="/css/db-elevado.css">
+    <link rel="stylesheet" href="/css/sharedCss/darkMode.css">
+    <link rel="stylesheet" href="/css/sharedCss/historicoCard.css">
+    <link rel="stylesheet" href="/css/sharedCss/btnCopyAx.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <button id="btn-dark-mode" class="btn-dark-mode" onclick="toggleDarkMode()" title="Alternar tema">🌙</button>
+    <div class="layout-with-history">
+        <div class="container">
+            <div class="page-header">
+                <a href="/" class="btn-back">← Voltar</a>
+                <h1 class="page-title">📉 DB Elevado</h1>
+            </div>
+
+            <!-- Coleta de Dados -->
+            <div class="card">
+                <p class="card-title">Coleta de Dados</p>
+
+                <div class="field">
+                    <label class="field-subtitle">Via de Contato</label>
+                    <div class="radio-group">
+                        <label class="radio-btn"><input type="radio" name="via" value="Central"><span>Central</span></label>
+                        <label class="radio-btn"><input type="radio" name="via" value="OPA"><span>OPA! Suite</span></label>
+                        <label class="radio-btn"><input type="radio" name="via" value="ChatWoot"><span>ChatWoot</span></label>
+                    </div>
+                </div>
+
+                <hr class="sep">
+
+                <div class="field">
+                    <label>Nome do Solicitante</label>
+                    <input type="text" name="nome" id="nome" placeholder="Ex: Pietro de Alexandria Picoli">
+                </div>
+
+                <div class="field">
+                    <label>Contato</label>
+                    <input type="text" name="contato" placeholder="Ex: (XX) XXXXX-XXXX" maxlength="15" oninput="mascaraContato(this)">
+                </div>
+
+                <div class="field" id="campo-protocolo-opa" style="display:none">
+                    <label>Protocolo OPA</label>
+                    <input type="text" name="protocolo-opa" autocomplete="off" placeholder="Ex: 123456">
+                </div>
+
+                <div class="field">
+                    <button class="btn-copy" onclick="copiarColetaDb(this)">📋 Copiar Coleta</button>
+                </div>
+            </div>
+
+            <!-- Sinal da ONU -->
+            <div class="card">
+                <div class="thermix-header">
+                    <p class="card-title" style="margin:0">Sinal da ONU</p>
+                    <div class="thermix-actions">
+                        <a class="btn-thermix-link" href="http://191.37.38.74:30001/" target="_blank"><span class="badge-t">T</span> Thermix</a>
+                    </div>
+                </div>
+
+                <hr class="sep">
+
+                <div class="field">
+                    <label for="loginpppoe">Login PPPoE</label>
+                    <div class="db-consulta">
+                        <input type="text" name="loginpppoe" id="loginpppoe" autocomplete="off" placeholder="Ex: 123Pietro"
+                               onkeydown="if(event.key==='Enter'){event.preventDefault();consultarDbPorLogin();}">
+                        <button type="button" class="btn-copy" id="btn-consultar-db" onclick="consultarDbPorLogin()">🔍 Consultar dB</button>
+                    </div>
+                    <div id="db-consulta-info" class="db-hint" style="display:none"></div>
+                </div>
+
+                <div class="field">
+                    <label for="dbm">dB atual (RX da ONU)</label>
+                    <input type="text" id="dbm" name="dbm" readonly placeholder="Preenchido pela consulta do login" title="Preenchido pela consulta do login PPPoE (Ultron → OLT)">
+                    <div id="db-status" class="db-status" style="display:none"></div>
+                    <p class="db-hint">DB elevado: sinal de <strong>-30 dBm ou menos</strong> (-30, -31, -32…). Vem da consulta do login PPPoE (Ultron → OLT, Rx Optical Power).</p>
+                </div>
+
+                <div class="field">
+                    <label class="field-subtitle">Há quanto tempo está elevado?</label>
+                    <div class="radio-group">
+                        <label class="radio-btn"><input type="radio" name="tempo-db" value="hoje"><span>Hoje</span></label>
+                        <label class="radio-btn"><input type="radio" name="tempo-db" value="alguns-dias"><span>Alguns dias</span></label>
+                        <label class="radio-btn"><input type="radio" name="tempo-db" value="semanas"><span>Algumas semanas</span></label>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="field-subtitle">Já teve manutenção recente?</label>
+                    <div class="radio-group">
+                        <label class="radio-btn"><input type="radio" name="manutencao" value="manutencaoSim" onchange="toggleManutencao()"><span>Sim</span></label>
+                        <label class="radio-btn"><input type="radio" name="manutencao" value="manutencaoNao" onchange="toggleManutencao()"><span>Não</span></label>
+                    </div>
+                </div>
+
+                <div class="field" id="field-dia-manutencao" style="display:none">
+                    <label for="dia-manutencao">Dia da manutenção</label>
+                    <input type="text" id="dia-manutencao" name="dia-manutencao" autocomplete="off" placeholder="Ex: 11 ou 11/12">
+                </div>
+            </div>
+
+            <!-- Descrição -->
+            <div class="card">
+                <div class="field">
+                    <label for="obs-db">Descrição</label>
+                    <textarea id="obs-db" name="obs-db" placeholder="Ex: 
+    Tentando contato com cliente para analisar e realizar agendamento até o local. 
+    Cliente informa que sente lentidão nos APPS e E-mail."></textarea>
+                </div>
+            </div>
+
+            <!-- Agendamento -->
+            <div class="card">
+                <div class="field">
+                    <p class="card-title">Agendamento</p>
+                    <label>Agendado por</label>
+                    <input type="text" name="nomeAg" id="nomeAg" placeholder="Ex: Pietro de Alexandria Picoli">
+                </div>
+
+                <div class="field">
+                    <label>Contato</label>
+                    <div id="lista-contatos">
+                        <div class="campo-contato">
+                            <input type="text" name="contatoAg" id="contatoAg" maxlength="15" placeholder="(XX) XXXXX-XXXX" oninput="mascaraContato(this)">
+                        </div>
+                    </div>
+                    <button class="btn-copy" name="btn-addCtt" onclick="adicionarContato()">+ Adicionar contato</button>
+                </div>
+
+                <hr class="sep">
+
+                <div class="field">
+                    <label class="field-subtitle">Disponibilidade</label>
+                    <div class="radio-group">
+                        <label class="radio-btn"><input type="radio" name="disponibilidade-agendamento" value="manha" onchange="horarioEspecifico(this)"><span>Manhã</span></label>
+                        <label class="radio-btn"><input type="radio" name="disponibilidade-agendamento" value="tarde" onchange="horarioEspecifico(this)"><span>Tarde</span></label>
+                        <label class="radio-btn"><input type="radio" name="disponibilidade-agendamento" value="qualquerHoraio" onchange="horarioEspecifico(this)"><span>Qualquer Horário</span></label>
+                        <label class="radio-btn"><input type="radio" name="disponibilidade-agendamento" value="horario-especifico" onchange="horarioEspecifico(this)"><span>Horário Específico</span></label>
+                    </div>
+                </div>
+
+                <div class="field" id="horario-especifico-agendamento" style="display:none">
+                    <label class="field-subtitle">Horário Específico</label>
+                    <textarea name="horarioEsp" placeholder="Ex: Após às 18h - 03/07&#10;Após 16h - 04/07"></textarea>
+                </div>
+
+                <hr class="sep">
+
+                <div class="field">
+                    <label>Senha PPPoE</label>
+                    <input type="text" name="senhapppoe" id="senhapppoe" placeholder="Ex: 456Pietro">
+                </div>
+
+                <div class="field">
+                    <div class="btn-group">
+                        <button class="btn-copy" onclick="copiarAgendamentoDb(this)">📋 Copiar Agendamento</button>
+                        <button class="btn-clear" onclick="limparAgendamentoDb()">🗑 Limpar</button>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Pré-visualização</label>
+                    <pre id="preview-db" class="db-preview"></pre>
+                </div>
+            </div>
+
+            <!-- Watermark -->
+            <div class="card">
+                <div class="watermark">Desenvolvido por Pietro de Alexandria Picoli — <a href="https://github.com/PietroAlexandria" target="_blank">GitHub</a></div>
+            </div>
+        </div>
+
+        <div class="history-container minimized" id="sidebar-panel">
+            <div class="panel-tabs">
+                <button class="panel-tab-btn" onclick="openPanel('historico')" title="Histórico">📋</button>
+                <button class="panel-tab-btn" onclick="openPanel('notepad')" title="Bloco de Notas">📝</button>
+            </div>
+            <div class="history-header">
+                <span id="panel-title">📋 Histórico</span>
+                <div style="display:flex;align-items:center;gap:6px">
+                    <button id="history-minimize-btn" class="history-minimize-btn" onclick="closePanel()" title="Fechar painel">▶</button>
+                    <button id="btn-limpar-historico" onclick="limparHistorico()">Limpar tudo</button>
+                    <button id="btn-copiar-notepad" onclick="copiarNotepad()" style="display:none">📋 Copiar</button>
+                    <button id="btn-limpar-notepad" onclick="limparNotepad()" style="display:none">Limpar</button>
+                </div>
+            </div>
+            <div class="history-content">
+                <div id="history-module" style="display:none">
+                    <div id="history-panel"></div>
+                </div>
+                <div id="notepad-module" style="display:none">
+                    <textarea id="notepad-textarea" class="notepad-textarea" placeholder="Anotações rápidas..."></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function horarioEspecifico(el) {
+            document.getElementById('horario-especifico-agendamento').style.display =
+                el.value === 'horario-especifico' ? 'block' : 'none';
+        }
+    </script>
+    <script src="/js/sharedFunctions/functionDarkMode.js"      ></script>
+    <script src="/js/sharedFunctions/functionMostrarAlerta.js" ></script>
+    <script src="/js/sharedFunctions/functionToggleCards.js"   ></script>
+    <script src="/js/sharedFunctions/functionContact.js"       ></script>
+    <script src="/js/sharedFunctions/functionAddContact.js"    ></script>
+    <script src="/js/sharedFunctions/functionCopyName.js"      ></script>
+    <script src="/js/sharedFunctions/functionButtonsCopy.js"   ></script>
+    <script src="/js/sharedFunctions/functionCardHistory.js"   ></script>
+    <script src="/js/sharedFunctions/functionStatusPanel.js"></script>
+    <script src="/js/options-js/db-elevado.js"                 ></script>
+    <script src="/js/sharedFunctions/functionProtocoloOpa.js"></script>
+    <script src="/js/sharedFunctions/functionPreencherColeta.js"></script>
+    <script> linkName('nome','nomeAg'); </script>
+    <div id="toast" class="toast"></div>
+</body>
+</html>

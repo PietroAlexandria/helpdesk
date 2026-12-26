@@ -83,3 +83,22 @@ Limites: 10 consultas/min por IP e o mesmo login só uma vez a cada 15s (respond
 
 - O JSON de um login online e a resposta de um login inexistente (**mascare IP e MAC**).
 - Se algo falhar: a linha `FALHOU: ...` e, se possível, a saída do `--bruto`.
+
+## Sinal (dB) na OLT — tela DB Elevado
+
+A consulta com `?sinal=1` (tela DB Elevado e card Fibra da Conexão Lenta) faz:
+
+1. Ultron: `display access-user username <login> verbose` → pega a VLAN (`PeVlan`, ex.: 560).
+2. `OLT_HOSTS` diz qual OLT atende essa VLAN (`560=<host da OLT>`).
+3. Na OLT (uma sessão SSH): `show interface gpon 1/1/<PON> onu` em cada PON (1 até `OLT_PONS`) até achar
+   a ONU cujo nome tem o número do login (`CAIXA-50915-Nome`).
+4. `show interface gpon 1/1/<PON> onu <ID>` → linha `Rx Optical Power [dBm]` = dB do cliente.
+
+Preencha no `.env` as variáveis `OLT_*` (veja o `.env.example`) e teste:
+
+```bash
+npm run pppoe:testar -- <login-pppoe-online> --sinal
+```
+
+Se o `sinal.erro` disser "Nenhuma OLT cadastrada para a VLAN X", acrescente `X=<host>` em `OLT_HOSTS`.
+ONU fora do padrão de nome (sem o número do login) não é encontrada: corrija o nome na OLT.

@@ -30,6 +30,7 @@ O **CedNet Helpdesk** é um web service interno desenvolvido para operadores de 
 | 🧰 **Serviços** | Mudança de Cômodo, Passagem de Cabo, Verificação de Rede Interna e Configuração de Roteador |
 | 🛠️ **Suporte de SVA's** | Acessos (CedNet Play, CedNet Plus), GloboPlay, Setup BOX, CedNet Play, Premiere e Outro SVA |
 | 💲 **Financeiro** | Fluxos de pagamento, negociação, desbloqueio e segunda via |
+| 📉 **DB Elevado** | Agendamento de visita para clientes com sinal da ONU em -30 dBm ou menos (dB atual consultado pelo login PPPoE: Ultron → VLAN → OLT Datacom, Rx Optical Power; tempo elevado, manutenção anterior, descrição), com pré-visualização da OS; também acessível pela Conexão Lenta (Fibra) quando a consulta PPPoE traz dB de -30 ou menos |
 | 📱 **Telefonia Móvel** | Checklist de testes da linha móvel (cobertura, modo avião, chip, APN TIM/Vivo, busca de rede, chamadas) e ticket TIP pronto para o Movidesk |
 | ❓ **Dúvidas** | Registro estruturado de dúvidas gerais e informações comerciais/técnicas |
 | 🔐 **Nível 2 (Restrito)** | Área autenticada via JWT com ferramentas avançadas (ex.: **Troca de Titularidade** Fibra/Rádio) |

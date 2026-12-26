@@ -7,6 +7,7 @@
  *
  * - data-destino: id do campo "Login PPPoE" lá embaixo; o login digitado aqui é copiado para ele.
  * - data-status-radio / data-valor-on / data-valor-off (opcionais): marca ONLINE/OFFLINE conforme o resultado.
+ * - data-sinal="1" (opcional): busca também o dB da ONU na OLT (mais lento: percorre as PONs).
  *
  * Acesso: exige a senha da consulta PPPoE (SENHA_PPPOE) ou sessão N2. O token fica no localStorage.
  */
@@ -123,6 +124,12 @@
     const grid = el('div', 'pppoe-grid');
     const tempo = formatarTempo(r.tempoOnlineSeg);
     linha(grid, 'Online há', tempo ? `${tempo}${r.inicio ? ` (desde ${r.inicio})` : ''}` : r.tempoOnline, true);
+    if (Number.isFinite(r.sinalDb)) {
+      const onu = r.sinal || {};
+      linha(grid, 'Sinal (dB)', `${r.sinalDb.toFixed(2)} dBm${onu.pon ? `  (${onu.olt || 'OLT'} · PON ${onu.pon} · ONU ${onu.onuId})` : ''}`, true);
+    } else if (r.sinal && r.sinal.erro) {
+      linha(grid, 'Sinal (dB)', r.sinal.erro);
+    }
     linha(grid, 'IP', r.ip, true);
     linha(grid, 'MAC', r.mac);
     if (r.velocidadeMbps) {
@@ -220,10 +227,11 @@
     box.dataset.consultando = '1';
     botao.disabled = true;
     botao.textContent = '⏳ Consultando...';
-    feedback(box, 'Consultando o concentrador...', 'info');
+    feedback(box, box.dataset.sinal === '1' ? 'Consultando o concentrador e a OLT...' : 'Consultando o concentrador...', 'info');
 
     try {
-      const res = await fetch(`/api/pppoe/${encodeURIComponent(login)}`, { headers: headersAuth() });
+      const sufixo = box.dataset.sinal === '1' ? '?sinal=1' : '';
+      const res = await fetch(`/api/pppoe/${encodeURIComponent(login)}${sufixo}`, { headers: headersAuth() });
       const data = await res.json().catch(() => ({}));
       if (res.status === 401) {
         gravarStorage(CHAVE_TOKEN, null);
@@ -238,6 +246,8 @@
       feedback(box, `Consultado às ${new Date().toLocaleTimeString('pt-BR')}`, 'ok');
       renderResultado(box, data);
       marcarRadio(box, data.online);
+      // Avisa a página (ex.: Conexão Lenta mostra o alerta de DB elevado)
+      box.dispatchEvent(new CustomEvent('pppoe:resultado', { bubbles: true, detail: data }));
     } catch {
       feedback(box, 'Sem resposta do servidor.', 'erro');
     } finally {

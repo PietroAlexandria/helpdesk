@@ -118,6 +118,9 @@ app.get('/duvidas', (_, res) => res.sendFile(path.join(__dirname, 'views', 'opti
 // Rota - Telefonia Móvel (MVNO / TIP)
 app.get('/telefonia-movel', (_, res) => res.sendFile(path.join(__dirname, 'views', 'options-html', 'telefonia-movel.html')));
 
+// Rota - DB Elevado (agendamento sinal -30 dBm ou menos)
+app.get('/db-elevado', (_, res) => res.sendFile(path.join(__dirname, 'views', 'options-html', 'db-elevado.html')));
+
 // Rota - Status dos Serviços (DownDetector)
 app.get('/status', (_, res) => res.sendFile(path.join(__dirname, 'views', 'status.html')));
 

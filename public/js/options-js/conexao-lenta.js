@@ -266,6 +266,38 @@ function limparAgendamentoRadio() {
     ['loginpppoe-radio','senhapppoe-radio','ipRadio','ipBase','encryptBase','loc'].forEach(id => document.getElementById(id).value = '');
 }
 
+// DB ELEVADO: a consulta PPPoE do card Fibra traz o dB do Ultron; em -30 dBm ou menos
+// aparece o alerta que leva ao agendamento de DB Elevado
+let dbConsultadoCl = null;
+
+function verificarDbConexaoLenta(sinalDb) {
+    const alerta = document.getElementById('db-alerta-cl');
+    dbConsultadoCl = Number.isFinite(sinalDb) ? sinalDb : null;
+    if (dbConsultadoCl === null || dbConsultadoCl > -30) { alerta.style.display = 'none'; return; }
+    document.getElementById('db-alerta-cl-texto').textContent =
+        `🔴 ${dbConsultadoCl.toFixed(2).replace(/\.00$/, '')} dBm — cliente com DB elevado. Seguir com o agendamento de DB Elevado.`;
+    alerta.style.display = 'block';
+}
+
+document.addEventListener('pppoe:resultado', (ev) => {
+    if (ev.target.id === 'pppoe-consulta-fibra') verificarDbConexaoLenta(ev.detail?.sinalDb);
+});
+
+function irParaDbElevado() {
+    const via      = document.querySelector('input[name="via"]:checked')?.value || '';
+    const nome     = document.querySelector('input[name="nome"]')?.value || '';
+    const telefone = document.querySelector('input[name="contato"]')?.value || '';
+    const protocoloOpa = document.querySelector('input[name="protocolo-opa"]')?.value || '';
+    sessionStorage.setItem('coleta', JSON.stringify({ via, nome, telefone, protocoloOpa }));
+    sessionStorage.setItem('dbElevado', JSON.stringify({
+        dbm:   dbConsultadoCl === null ? '' : String(dbConsultadoCl),
+        login: document.getElementById('loginpppoe')?.value || '',
+        senha: document.getElementById('senhapppoe')?.value || '',
+        obs:   document.getElementById('descricao')?.value || ''
+    }));
+    window.location.href = '/db-elevado';
+}
+
 function feedbackBtn(botao, textoOriginal) {
     mostrarAlerta('Copiado com sucesso!', 'sucesso');
     botao.textContent = '✅ Copiado!';

@@ -56,8 +56,9 @@ function criarRotasPPPoE(servico, { maxSimultaneas = Number(process.env.PPPOE_MA
     const contexto = { ip: req.ip, nivel: req.nivel, sessao: req.sessao, login };
     emAndamento += 1;
     try {
-      const resultado = await servico.consultar(login);
-      auditar('pppoe.consulta', { ok: true, ...contexto, online: resultado.online });
+      const sinal = req.query.sinal === '1';
+      const resultado = await servico.consultar(login, { sinal });
+      auditar('pppoe.consulta', { ok: true, ...contexto, online: resultado.online, ...(sinal && { sinalDb: resultado.sinalDb ?? null }) });
       res.json(resultado);
     } catch (err) {
       console.error('[PPPoE Error]', err.code || err.level || '', err.message);
