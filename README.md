@@ -111,7 +111,8 @@ helpdesk/
     │   └── sharedCss/
     │       ├── darkMode.css           # Tema escuro compartilhado
     │       ├── historicoCard.css      # Painel lateral (Histórico, Notepad e Templates)
-    │       └── btnCopyAx.css          # Botões auxiliares de cópia rápida
+    │       ├── btnCopyAx.css          # Botões auxiliares de cópia rápida
+    │       └── prioridade.css         # Bloco "Solicitar prioridade"
     ├── images/
     │   └── LogoCedNet.ico
     └── js/
@@ -125,6 +126,7 @@ helpdesk/
         │   ├── functionCardHistory.js # Histórico, Notepad e Templates no localStorage
         │   ├── functionButtonsCopy.js # Textos prontos de cópia rápida e templates
         │   ├── functionDarkMode.js    # Alternância e persistência de Dark Mode
+        │   ├── functionPrioridade.js  # Mensagem de prioridade para o grupo (fim do agendamento)
         │   └── functionPreencherColeta.js # Preenchimento automático vindo de /atendimento
         ├── options-js/                # Lógica específica de cada módulo N1
         └── n2/

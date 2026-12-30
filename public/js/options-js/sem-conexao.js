@@ -401,6 +401,7 @@ function limparColeta() {
     document.querySelectorAll('input[name="agendamento"], input[name="agendamento-radio"]').forEach(el => el.checked = false);
     ['card-fibra', 'card-radio', 'field-agendamentoSim', 'field-agendamentoNao', 'field-agendamentoSim-radio', 'field-agendamentoNao-radio']
         .forEach(id => document.getElementById(id).style.display = 'none');
+    limparPrioridade();
 }
 
 function limparDescCardFibra() {
@@ -421,6 +422,7 @@ function limparAgendamentoFibra() {
     document.getElementById('horario-especifico-agendamento').style.display = 'none';
     document.querySelector('textarea[name="horarioEsp"]').value = '';
     ['loginpppoe','senhapppoe','olt','pon','cxDesc','mac'].forEach(id => document.getElementById(id).value = '');
+    limparPrioridade(document.getElementById('field-agendamentoSim'));
 }
 
 function limparAgendamentoRadio() {
@@ -431,6 +433,7 @@ function limparAgendamentoRadio() {
     document.getElementById('horario-especifico-agendamento-radio').style.display = 'none';
     document.querySelector('textarea[name="horarioEsp-Radio"]').value = '';
     ['loginpppoe-radio','senhapppoe-radio','ipRadio','ipBase','encryptBase','loc'].forEach(id => document.getElementById(id).value = '');
+    limparPrioridade(document.getElementById('field-agendamentoSim-radio'));
 }
 
 function feedbackBtn(botao, textoOriginal) {

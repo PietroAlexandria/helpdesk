@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="/css/sharedCss/darkMode.css">
     <link rel="stylesheet" href="/css/sharedCss/historicoCard.css">
     <link rel="stylesheet" href="/css/sharedCss/btnCopyAx.css">
+    <link rel="stylesheet" href="/css/sharedCss/prioridade.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -218,6 +219,8 @@
                         <button class="btn-clear" onclick="limparAgendamentoFibra()">🗑 Limpar</button>
                     </div>
                 </div>
+
+                <div class="prioridade" data-assunto="Conexão Lenta"></div>
             </div>
 
             <!-- Card Sem Conexão - RÁDIO ------------------------------------------------------------------------------------------------------------------------------->
@@ -336,6 +339,8 @@
                         <button class="btn-clear" onclick="limparAgendamentoRadio()">🗑 Limpar</button>
                     </div>
                 </div>
+
+                <div class="prioridade" data-assunto="Conexão Lenta"></div>
             </div>
 
             <!-- Watermark ------------------------------------------------------------------------------------------------------------------------------->
@@ -391,6 +396,7 @@
     <script src="/js/sharedFunctions/functionStatusPanel.js"></script>
     <script src="/js/options-js/conexao-lenta.js"              ></script>
     <script src="/js/sharedFunctions/functionProtocoloOpa.js"></script>
+    <script src="/js/sharedFunctions/functionPrioridade.js"></script>
     <script src="/js/sharedFunctions/functionPreencherColeta.js"></script>
     <script> linkName('nome','nomeAg'); linkName('nome','nomeAg-radio'); </script>
     <div id="toast" class="toast"></div>

@@ -129,6 +129,7 @@ function limparColeta() {
     document.querySelector('input[name="contato"]').value = '';
     limparProtocoloOpa();
     ['card-urbana', 'card-rural'].forEach(id => document.getElementById(id).style.display = 'none');
+    limparPrioridade();
 }
 
 function limparMudancaUrbana() {
@@ -148,6 +149,7 @@ function limparMudancaUrbana() {
         else el.value = '';
     });
     document.getElementById('cidade').selectedIndex = 0;
+    limparPrioridade(document.getElementById('card-urbana'));
 }
 
 function feedbackBtn(botao, textoOriginal) {
