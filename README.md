@@ -62,7 +62,6 @@ helpdesk/
 ├── package.json
 ├── .env.example                       # Exemplo de variáveis de ambiente
 ├── docs/                              # Documentação (fora o README)
-│   ├── TESTE-PPPOE.md                 # Roteiro de teste da consulta PPPoE no concentrador real
 │   └── IMPLANTACAO-WINDOWS.md         # Implantação na rede interna (Windows + Caddy/HTTPS)
 ├── deploy/
 │   └── Caddyfile.exemplo              # Proxy HTTPS que só aceita a rede interna/VPN
@@ -243,8 +242,7 @@ e use `IXC_HOST=http://localhost:4000`.
 | `HOST` | todas as interfaces | Endereço em que o servidor escuta. Na rede interna use `127.0.0.1` (só o proxy HTTPS local chega nele) |
 | `TRUST_PROXY` | `1` | Proxy confiável para obter o IP real do cliente (rate limit). `1` no Render; `loopback` com Caddy/IIS na mesma máquina; `0` sem proxy |
 
-> **Rede interna (Windows + HTTPS):** passo a passo em [docs/IMPLANTACAO-WINDOWS.md](docs/IMPLANTACAO-WINDOWS.md) —
-> necessário para a consulta PPPoE, já que o SSH do concentrador só responde de dentro da rede.
+> **Rede interna (Windows + HTTPS):** passo a passo em [docs/IMPLANTACAO-WINDOWS.md](docs/IMPLANTACAO-WINDOWS.md).
 
 ---
 

@@ -1,11 +1,10 @@
 # Implantação na rede interna (Windows + HTTPS)
 
 Roda o helpdesk num servidor/PC Windows **dentro da rede da CedNet**, acessado por
-`https://helpdesk.grupocednet.com.br`. Assim a consulta PPPoE alcança o concentrador (Ultron),
-cuja porta SSH só responde de dentro da rede.
+`https://helpdesk.grupocednet.com.br`, sem expor o sistema na internet.
 
 ```
-Atendente ──HTTPS:443──▶ Caddy (mesmo Windows) ──HTTP──▶ helpdesk em 127.0.0.1:3000 ──SSH:22──▶ Ultron
+Atendente ──HTTPS:443──▶ Caddy (mesmo Windows) ──HTTP──▶ helpdesk em 127.0.0.1:3000
 ```
 
 - **Caddy** cuida do HTTPS e é a única porta aberta para a rede (443). Ele recusa (403) qualquer
@@ -24,7 +23,7 @@ Atendente ──HTTPS:443──▶ Caddy (mesmo Windows) ──HTTP──▶ hel
 
 ## 0. Antes de começar (com a equipe de rede)
 
-- [ ] Uma máquina Windows ligada 24h, na rede interna, que **alcance o Ultron na porta 22**.
+- [ ] Uma máquina Windows ligada 24h, na rede interna.
 - [ ] Um IP fixo para ela.
 - [ ] Um nome no **DNS interno**: `helpdesk.grupocednet.com.br` → IP dessa máquina.
 - [ ] Um certificado para esse nome. O melhor é o da empresa, por exemplo um wildcard
@@ -57,12 +56,6 @@ TRUST_PROXY=loopback
 JWT_SECRET=<gerado abaixo>
 SENHA_OPERADOR=<nova>
 SENHA_N2=<nova>
-SENHA_PPPOE=<nova, 12+ caracteres, diferente das outras>
-PPPOE_SSH_HOST=<host do Ultron>
-PPPOE_SSH_PORT=22
-PPPOE_SSH_USER=<usuário somente leitura>
-PPPOE_SSH_PASS=<senha>
-PPPOE_SSH_HOST_FINGERPRINT=<recomendado, ver abaixo>
 AUDIT_LOG_FILE=C:\helpdesk\dados\audit.log
 IXC_HOST=...
 IXC_USER_ID=...
@@ -79,8 +72,6 @@ node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
 - **`TRUST_PROXY=loopback`:** o servidor confia no IP do cliente que o Caddy repassa, e só nele.
   Assim o limite de tentativas por IP não pode ser burlado.
 - **`AUDIT_LOG_FILE`:** aqui o disco é permanente, então a auditoria também fica em arquivo.
-- **`PPPOE_SSH_HOST_FINGERPRINT`:** fixa a chave do Ultron e impede que outra máquina se passe
-  por ele. Peça o `SHA256:...` à equipe de rede ou pegue com `ssh-keyscan <host> | ssh-keygen -lf -`.
 
 **Proteja o arquivo.** Só administradores e a conta do serviço devem ler o `.env`:
 
@@ -92,11 +83,10 @@ icacls C:\helpdesk\app\.env /inheritance:r /grant:r "Administradores:F" "SYSTEM:
 
 ```powershell
 cd C:\helpdesk\app
-npm run pppoe:testar -- loginquenaoexiste
+node server.js
 ```
 
-Deve responder `"online": false` com `Info: No online user!`. Se der `FALHOU`, veja a tabela em
-[TESTE-PPPOE.md](TESTE-PPPOE.md) antes de seguir.
+Abra `http://127.0.0.1:3000` na própria máquina: o menu deve aparecer. Pare com `Ctrl+C` antes de seguir.
 
 ## 4. Caddy (HTTPS)
 
@@ -150,10 +140,10 @@ Não abra a porta 3000. Mesmo que alguém a abra, o helpdesk só escuta em `127.
 ## 7. Conferir
 
 - De outro PC da rede, abra `https://helpdesk.grupocednet.com.br`. O cadeado deve aparecer sem alerta.
-- Faça uma consulta em `/consulta-pppoe`.
+- Entre no Nível 2 com a `SENHA_N2`.
 - `http://<ip-do-servidor>:3000` **não** deve abrir de outro PC.
 - Com a VPN ligada, de casa, deve abrir. Com a VPN desligada, não deve nem resolver o nome.
-- `C:\helpdesk\dados\audit.log` deve registrar `login.pppoe` e `pppoe.consulta`.
+- `C:\helpdesk\dados\audit.log` deve registrar o login.
 
 ## Atualizar para uma versão nova
 
@@ -166,6 +156,5 @@ nssm restart helpdesk
 
 ## E o Render?
 
-Depois que a versão interna estiver no ar, o Render pode ser **desligado**, ou ficar sem as
-variáveis `PPPOE_SSH_*` (a consulta PPPoE responde "não configurada"). Não deixe os dois com as
-mesmas senhas: cada ambiente tem o seu `.env`.
+Depois que a versão interna estiver no ar, o Render pode ser **desligado**. Se mantiver
+os dois, não use as mesmas senhas: cada ambiente tem o seu `.env`.
