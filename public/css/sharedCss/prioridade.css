@@ -1,0 +1,21 @@
+/* Bloco "Solicitar prioridade" no fim dos cards de agendamento */
+.prioridade-check input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.prioridade-check input[type="checkbox"]:checked + span {
+    background: #dc2626 !important; /* vence o tema escuro */
+    border-color: #dc2626 !important;
+    color: #ffffff !important;
+}
+
+.prioridade-check input[type="checkbox"]:focus-visible + span {
+    outline: 2px solid #4a9eff;
+    outline-offset: 2px;
+}
+
+.prioridade-form {
+    margin-top: 16px;
+}

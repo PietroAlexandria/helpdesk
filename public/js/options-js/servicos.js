@@ -47,6 +47,7 @@ function limparColeta() {
         const el = document.getElementById(id);
         if (el) el.style.display = 'none';
     });
+    limparPrioridade();
 }
 
 // ── Mudança de Cômodo ─────────────────────────────────────────────────────────
