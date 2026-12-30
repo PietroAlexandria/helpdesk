@@ -243,7 +243,17 @@ function limparColeta() {
     document.querySelector('input[name="contato"]').value = '';
     limparProtocoloOpa();
     document.querySelectorAll('input[name="reincidencia"]').forEach(el => el.checked = false);
-    ['card-fibra', 'card-radio'].forEach(id => document.getElementById(id).style.display = 'none');
+    document.querySelectorAll('input[name="agendamento"], input[name="agendamento-radio"]').forEach(el => el.checked = false);
+    ['card-fibra', 'card-radio', 'field-agendamentoSim', 'field-agendamentoNao', 'field-agendamentoSim-radio', 'field-agendamentoNao-radio']
+        .forEach(id => document.getElementById(id).style.display = 'none');
+}
+
+function limparDescCardFibra() {
+    document.querySelector('textarea[name="descricao"]').value = '';
+}
+
+function limparDescCardRadio() {
+    document.querySelector('textarea[name="descricao-radio"]').value = '';
 }
 
 function limparAgendamentoFibra() {
