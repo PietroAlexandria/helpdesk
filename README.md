@@ -5,7 +5,7 @@
 [![Node.js](https://img.shields.io/badge/Node.js-20.19%2B-339933?style=flat-square&logo=nodedotjs)](https://nodejs.org/)
 [![Express](https://img.shields.io/badge/Express-5.x-000000?style=flat-square&logo=express)](https://expressjs.com/)
 [![Deploy](https://img.shields.io/badge/Deploy-Render-46E3B7?style=flat-square&logo=render)](https://helpdesk-izcw.onrender.com)
-[![License](https://img.shields.io/badge/License-ISC-blue?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/License-Propriet%C3%A1rio-red?style=flat-square)](LICENSE)
 
 ---
 
@@ -30,6 +30,7 @@ O **CedNet Helpdesk** é um web service interno desenvolvido para operadores de 
 | 🧰 **Serviços** | Mudança de Cômodo, Passagem de Cabo, Verificação de Rede Interna e Configuração de Roteador |
 | 🛠️ **Suporte de SVA's** | Acessos (CedNet Play, CedNet Plus), GloboPlay, Setup BOX, CedNet Play, Premiere e Outro SVA |
 | 💲 **Financeiro** | Fluxos de pagamento, negociação, desbloqueio e segunda via |
+| 📱 **Telefonia Móvel** | Checklist de testes da linha móvel (cobertura, modo avião, chip, APN TIM/Vivo, busca de rede, chamadas) e ticket TIP pronto para o Movidesk |
 | ❓ **Dúvidas** | Registro estruturado de dúvidas gerais e informações comerciais/técnicas |
 | 🔐 **Nível 2 (Restrito)** | Área autenticada via JWT com ferramentas avançadas (ex.: **Troca de Titularidade** Fibra/Rádio) |
 
@@ -60,6 +61,10 @@ helpdesk/
 ├── eslint.config.js                   # Configuração do ESLint (npm run lint)
 ├── package.json
 ├── .env.example                       # Exemplo de variáveis de ambiente
+├── docs/                              # Documentação (fora o README)
+│   └── IMPLANTACAO-WINDOWS.md         # Implantação na rede interna (Windows + Caddy/HTTPS)
+├── deploy/
+│   └── Caddyfile.exemplo              # Proxy HTTPS que só aceita a rede interna/VPN
 ├── .gitattributes                     # Padroniza fim de linha em LF
 │
 ├── tests/
@@ -234,8 +239,10 @@ e use `IXC_HOST=http://localhost:4000`.
 | `AUDIT_STDOUT` | `1` | `0` desliga a auditoria no stdout |
 | `STATUS_MONITOR` | `1` | `0` desliga a coleta em segundo plano do status dos serviços (lista em `statusModules/statusConfig.js`) |
 
-> O servidor usa `trust proxy` (1 nível) para obter o IP real atrás do proxy do Render —
-> necessário para o rate limit de login (10 falhas por IP em 15 min).
+| `HOST` | todas as interfaces | Endereço em que o servidor escuta. Na rede interna use `127.0.0.1` (só o proxy HTTPS local chega nele) |
+| `TRUST_PROXY` | `1` | Proxy confiável para obter o IP real do cliente (rate limit). `1` no Render; `loopback` com Caddy/IIS na mesma máquina; `0` sem proxy |
+
+> **Rede interna (Windows + HTTPS):** passo a passo em [docs/IMPLANTACAO-WINDOWS.md](docs/IMPLANTACAO-WINDOWS.md).
 
 ---
 
