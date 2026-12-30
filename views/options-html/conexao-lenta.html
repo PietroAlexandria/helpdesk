@@ -76,8 +76,9 @@
                 <div class="field">
                     <div class="btn-group">
                         <button class="btn-copy" onclick="copiarColetaDados(this)">📋 Copiar Coleta</button>
-                        <button type="button" class="btn-guia-toggle" onclick="abrirModalGuia('localidades')">📍 Localidades c/ Limite (60/90M)</button>
+                        <button class="btn-clear" onclick="limparColeta()">🗑 Limpar</button>
                     </div>
+                    <button type="button" class="btn-guia-toggle" style="width:100%; margin-top:8px; justify-content:center" onclick="abrirModalGuia('localidades')">📍 Localidades c/ Limite (60/90M)</button>
                 </div>
             </div>
 
@@ -129,7 +130,10 @@
     Mantido padrão automático de canal e largura de banda.  
     Adicionado DNS da CedNet e da Clouflare. 
     Realizado reboot remotamente. "></textarea>
-                        <button class="btn-copy" onclick="copiarDescFibra(this)">📋 Copiar Descrição</button>
+                        <div class="btn-group">
+                            <button class="btn-copy" onclick="copiarDescFibra(this)">📋 Copiar Descrição</button>
+                            <button class="btn-clear" onclick="limparDescCardFibra()">🗑 Limpar</button>
+                        </div>
                     </div>
 
                     <hr class="sep">
@@ -249,7 +253,10 @@
     Delta OK. 
     Cliente prossegue com conexão lenta.
     Verificado e necessário agendamento."></textarea>
-                        <button class="btn-copy" onclick="copiarDescRadio(this)">📋 Copiar Descrição</button>
+                        <div class="btn-group">
+                            <button class="btn-copy" onclick="copiarDescRadio(this)">📋 Copiar Descrição</button>
+                            <button class="btn-clear" onclick="limparDescCardRadio()">🗑 Limpar</button>
+                        </div>
                     </div>
 
                     <hr class="sep">
